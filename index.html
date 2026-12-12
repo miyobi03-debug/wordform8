@@ -1,0 +1,2581 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WordForm 8 Studio – Tiếng Anh 8 Global Success (HK1)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Quicksand:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #fdfbf7;
+      --bg-dot: #e6dfd3;
+      --surface: rgba(255, 255, 255, 0.84);
+      --surface-solid: #ffffff;
+      --border: #ebe3d5;
+      --text: #2c2a29;
+      --muted: #6f6a64;
+
+      --n-color: #2563eb;
+      --n-bg: #eff6ff;
+      --n-border: #bfdbfe;
+
+      --v-color: #059669;
+      --v-bg: #ecfdf5;
+      --v-border: #a7f3d0;
+
+      --adj-color: #7c3aed;
+      --adj-bg: #f5f3ff;
+      --adj-border: #ddd6fe;
+
+      --adv-color: #d97706;
+      --adv-bg: #fffbeb;
+      --adv-border: #fde68a;
+
+      --accent: #f43f5e;
+      --accent-soft: #fff1f2;
+      --shadow-sm: 0 4px 14px rgba(44, 42, 41, 0.05);
+      --shadow-md: 0 12px 30px rgba(44, 42, 41, 0.08);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background-color: var(--bg-paper);
+      background-image:
+        radial-gradient(var(--bg-dot) 1.25px, transparent 1.25px),
+        radial-gradient(circle at 8% 12%, rgba(254, 215, 170, 0.35), transparent 36%),
+        radial-gradient(circle at 92% 18%, rgba(221, 214, 254, 0.38), transparent 36%),
+        radial-gradient(circle at 80% 88%, rgba(167, 243, 208, 0.32), transparent 36%);
+      background-size: 24px 24px, 100% 100%, 100% 100%, 100% 100%;
+      background-attachment: fixed;
+      min-height: 100vh;
+      line-height: 1.55;
+    }
+
+    h1, h2, h3, .brand-title { font-family: 'Quicksand', 'Be Vietnam Pro', sans-serif; }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px 18px 64px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1.5px solid var(--border);
+      border-radius: 24px;
+      padding: 14px 20px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+      position: sticky;
+      top: 12px;
+      z-index: 40;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #fb7185, #a78bfa 55%, #38bdf8);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 22px;
+      font-weight: 800;
+      box-shadow: 0 6px 16px rgba(167, 139, 250, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .icon-btn {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+      border-color: #d6cbb8;
+    }
+
+    .icon-btn.active {
+      background: #fef3c7;
+      border-color: #fcd34d;
+      color: #92400e;
+    }
+
+    /* Smart Review Banner */
+    .smart-panel {
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1.5px solid var(--border);
+      border-radius: 24px;
+      padding: 18px 22px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+    }
+
+    .smart-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .smart-title-wrap {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      max-width: 680px;
+    }
+
+    .smart-badge {
+      background: linear-gradient(135deg, #fef08a, #fbcfe8);
+      color: #831843;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      display: inline-block;
+      margin-bottom: 4px;
+    }
+
+    .smart-advice {
+      font-size: 0.93rem;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .smart-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 14px;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(99, 102, 241, 0.28);
+    }
+
+    .btn-rose {
+      background: linear-gradient(135deg, #f43f5e, #fb7185);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(244, 63, 94, 0.25);
+    }
+
+    .btn-emerald {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+    }
+
+    .btn-soft {
+      background: #fff;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-soft:hover { border-color: #cbd5e1; background: #faf8f5; }
+
+    .unit-bars {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 820px) {
+      .unit-bars { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 480px) {
+      .unit-bars { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .unit-mini {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 9px 11px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .unit-mini:hover { border-color: #a78bfa; transform: translateY(-1px); }
+
+    .unit-mini-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .mini-track {
+      height: 7px;
+      background: #f1ece4;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .mini-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #34d399, #6366f1);
+      transition: width 0.4s ease;
+    }
+
+    .smart-stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-weight: 600;
+    }
+
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .dot-weak { background: #f43f5e; }
+    .dot-learning { background: #f59e0b; }
+    .dot-mastered { background: #10b981; }
+    .dot-unseen { background: #cbd5e1; }
+
+    /* Main Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 720px) {
+      .tabs { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 13px 14px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover { color: var(--text); border-color: #d4c8b4; }
+
+    .tab-btn.active {
+      background: #fff;
+      color: #4f46e5;
+      border-color: #818cf8;
+      box-shadow: 0 8px 20px rgba(99, 102, 241, 0.14);
+    }
+
+    .tab-section { display: none; animation: fadeIn 0.25s ease; }
+    .tab-section.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Controls Bar */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .pill {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .pill:hover { border-color: #a5b4fc; color: var(--text); }
+    .pill.active { background: #4f46e5; border-color: #4f46e5; color: #fff; }
+    .pill.active-rose { background: #e11d48; border-color: #e11d48; color: #fff; }
+
+    .search-input {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      min-width: 210px;
+      outline: none;
+    }
+    .search-input:focus { border-color: #818cf8; }
+
+    /* Legend */
+    .pos-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .legend-items { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .pos-chip {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+    .pos-n { background: var(--n-bg); color: var(--n-color); border-color: var(--n-border); }
+    .pos-v { background: var(--v-bg); color: var(--v-color); border-color: var(--v-border); }
+    .pos-adj { background: var(--adj-bg); color: var(--adj-color); border-color: var(--adj-border); }
+    .pos-adv { background: var(--adv-bg); color: var(--adv-color); border-color: var(--adv-border); }
+
+    /* Word Family Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 16px;
+    }
+
+    .word-card {
+      background: var(--surface-solid);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .word-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      border-bottom: 1px dashed var(--border);
+      padding-bottom: 10px;
+    }
+
+    .root-word {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .meaning { font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
+
+    .unit-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #f3f0ea;
+      color: #57534e;
+      white-space: nowrap;
+    }
+
+    .status-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .st-unseen { background: #f1f5f9; color: #64748b; }
+    .st-weak { background: #ffe4e6; color: #be123c; }
+    .st-learning { background: #fef3c7; color: #b45309; }
+    .st-mastered { background: #d1fae5; color: #047857; }
+
+    .pos-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 0.88rem;
+    }
+
+    .pos-label {
+      width: 44px;
+      flex-shrink: 0;
+      font-size: 0.73rem;
+      font-weight: 800;
+      text-align: center;
+      padding: 3px 0;
+      border-radius: 8px;
+    }
+
+    .word-tokens {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .word-btn {
+      border: 1px solid transparent;
+      background: #fafaf9;
+      padding: 3px 9px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.87rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s;
+      color: var(--text);
+    }
+
+    .word-btn:hover { transform: scale(1.03); }
+    .word-btn.n { background: var(--n-bg); border-color: var(--n-border); color: #1e3a8a; }
+    .word-btn.v { background: var(--v-bg); border-color: var(--v-border); color: #064e3b; }
+    .word-btn.adj { background: var(--adj-bg); border-color: var(--adj-border); color: #4c1d95; }
+    .word-btn.adv { background: var(--adv-bg); border-color: var(--adv-border); color: #78350f; }
+
+    .suffix-hl {
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 2px;
+      font-weight: 800;
+    }
+
+    .recall-hide .word-btn {
+      color: transparent !important;
+      text-shadow: 0 0 8px rgba(44, 42, 41, 0.35);
+      user-select: none;
+    }
+    .recall-hide .word-btn:hover,
+    .recall-hide .word-btn.revealed {
+      color: inherit !important;
+      text-shadow: none;
+    }
+
+    .dash-empty { color: #cbd5e1; font-size: 0.85rem; padding-left: 4px; }
+
+    /* 3D Flashcards */
+    .flashcard-wrap {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .fc-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .fc-scene {
+      perspective: 1200px;
+      height: 390px;
+      cursor: pointer;
+      margin-bottom: 16px;
+    }
+
+    .fc-card {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .fc-card.flipped { transform: rotateY(180deg); }
+
+    .fc-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 28px;
+      padding: 26px 28px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .fc-front {
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: linear-gradient(160deg, #ffffff 0%, #fef9f2 100%);
+    }
+
+    .fc-back {
+      transform: rotateY(180deg);
+      overflow-y: auto;
+    }
+
+    .fc-root {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: #312e81;
+      margin: 10px 0 6px;
+    }
+
+    .fc-meaning {
+      font-size: 1.12rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .fc-tip {
+      margin-top: 10px;
+      background: #fefce8;
+      border: 1px solid #fde047;
+      color: #854d0e;
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 0.85rem;
+    }
+
+    .fc-rate-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .rate-btn {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      border-radius: 16px;
+      padding: 12px 10px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .rate-btn:hover { transform: translateY(-2px); }
+    .rate-weak { border-color: #fecdd3; background: #fff1f2; color: #be123c; }
+    .rate-mid { border-color: #fde68a; background: #fffbeb; color: #b45309; }
+    .rate-ok { border-color: #a7f3d0; background: #ecfdf5; color: #047857; }
+
+    .fc-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* PPT Slides (Tab 2) */
+    .ppt-shell {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 28px;
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .ppt-shell:fullscreen {
+      border-radius: 0;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      background: var(--bg-paper);
+    }
+
+    .ppt-shell:fullscreen .ppt-stage {
+      flex: 1;
+      overflow-y: auto;
+      padding: 36px 52px;
+    }
+
+    .ppt-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 20px;
+      background: linear-gradient(90deg, #eef2ff, #fdf2f8, #fefce8);
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .ppt-progress {
+      height: 5px;
+      background: #ede9fe;
+      width: 100%;
+    }
+    .ppt-progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #6366f1, #ec4899);
+      transition: width 0.3s ease;
+    }
+
+    .ppt-stage {
+      padding: 28px 30px;
+      min-height: 470px;
+    }
+
+    .slide-kicker {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #6366f1;
+      background: #eef2ff;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .slide-title {
+      font-size: 1.65rem;
+      font-weight: 800;
+      margin-bottom: 18px;
+      color: #1e1b4b;
+    }
+
+    .step-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 760px) { .step-grid { grid-template-columns: 1fr; } }
+
+    .step-card {
+      background: #fafaf9;
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+    }
+
+    .step-num {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: #fff;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      margin-bottom: 12px;
+      font-size: 1.1rem;
+    }
+
+    .formula-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .formula-box {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .blocks {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .blk {
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      background: #f3f4f6;
+      color: #374151;
+    }
+    .blk-plus { color: #9ca3af; font-weight: 800; }
+    .blk-n { background: var(--n-bg); color: var(--n-color); border: 1.5px solid var(--n-border); }
+    .blk-v { background: var(--v-bg); color: var(--v-color); border: 1.5px solid var(--v-border); }
+    .blk-adj { background: var(--adj-bg); color: var(--adj-color); border: 1.5px solid var(--adj-border); }
+    .blk-adv { background: var(--adv-bg); color: var(--adv-color); border: 1.5px solid var(--adv-border); }
+
+    .ex-text { font-size: 0.9rem; color: var(--muted); }
+    .ex-text strong { color: var(--text); }
+
+    .trap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .trap-card {
+      border-radius: 20px;
+      padding: 18px;
+      border: 1.5px solid #fecdd3;
+      background: #fff1f2;
+    }
+    .trap-card h4 { color: #be123c; margin-bottom: 8px; font-size: 1rem; }
+    .trap-card p { font-size: 0.88rem; margin-bottom: 6px; }
+
+    .suffix-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 8px;
+    }
+    .suffix-table th {
+      text-align: left;
+      font-size: 0.82rem;
+      color: var(--muted);
+      padding: 6px 12px;
+    }
+    .suffix-table td {
+      background: #fafaf9;
+      padding: 12px;
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .suffix-table td:first-child { border-left: 1px solid var(--border); border-radius: 12px 0 0 12px; }
+    .suffix-table td:last-child { border-right: 1px solid var(--border); border-radius: 0 12px 12px 0; }
+
+    .ppt-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 20px;
+      border-top: 1.5px solid var(--border);
+      background: #faf8f5;
+    }
+
+    .slide-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .slide-dot {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .slide-dot.active {
+      background: #4f46e5;
+      color: #fff;
+      border-color: #4f46e5;
+    }
+
+    /* Quick Check inside Slide 8 */
+    .qc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 12px;
+    }
+    .qc-card {
+      background: #fafaf9;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+    .qc-opts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .qc-opt {
+      padding: 5px 11px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .qc-opt.ok { background: #d1fae5; border-color: #10b981; color: #065f46; }
+    .qc-opt.no { background: #ffe4e6; border-color: #f43f5e; color: #9f1239; }
+    .qc-exp { font-size: 0.8rem; margin-top: 8px; color: #4338ca; font-weight: 600; }
+
+    /* Practice & Hard Mode (Tab 3) */
+    .practice-box {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 26px;
+      padding: 26px;
+      box-shadow: var(--shadow-md);
+      max-width: 820px;
+      margin: 0 auto;
+      transition: all 0.3s ease;
+    }
+
+    .practice-box.hard-theme {
+      background: linear-gradient(150deg, #1e1b4b 0%, #3b0764 55%, #7f1d1d 100%);
+      color: #fff;
+      border-color: #f97316;
+      box-shadow: 0 18px 42px rgba(127, 29, 29, 0.35);
+    }
+
+    .practice-box.hard-theme .q-sentence { color: #fff; }
+    .practice-box.hard-theme .q-meta { color: #fed7aa; }
+    .practice-box.hard-theme .typing-input {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      border-color: #fb923c;
+    }
+    .practice-box.hard-theme .typing-input::placeholder { color: #fdba74; }
+
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .hard-hud {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: rgba(0, 0, 0, 0.28);
+      padding: 8px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(251, 146, 60, 0.45);
+    }
+
+    .timer-pill {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #fde047;
+    }
+
+    .q-sentence {
+      font-size: 1.24rem;
+      font-weight: 600;
+      line-height: 1.7;
+      margin-bottom: 18px;
+    }
+
+    .q-blank {
+      display: inline-block;
+      min-width: 110px;
+      border-bottom: 2.5px dashed #818cf8;
+      text-align: center;
+      color: #4f46e5;
+      font-weight: 800;
+      padding: 0 6px;
+    }
+
+    .hard-theme .q-blank { border-color: #fb923c; color: #fde047; }
+
+    .q-root-pill {
+      display: inline-block;
+      background: #eef2ff;
+      color: #3730a3;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.96rem;
+      margin-left: 6px;
+    }
+    .hard-theme .q-root-pill { background: #fb923c; color: #1e1b4b; }
+
+    .mc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 560px) { .mc-grid { grid-template-columns: 1fr; } }
+
+    .mc-btn {
+      border: 1.5px solid var(--border);
+      background: #fafaf9;
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.18s;
+      color: var(--text);
+    }
+    .mc-btn:hover:not(:disabled) { border-color: #818cf8; background: #eef2ff; }
+    .mc-btn.correct { background: #d1fae5; border-color: #10b981; color: #065f46; }
+    .mc-btn.wrong { background: #ffe4e6; border-color: #f43f5e; color: #9f1239; }
+
+    .typing-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .typing-input {
+      flex: 1;
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 13px 16px;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 700;
+      outline: none;
+    }
+    .typing-input:focus { border-color: #6366f1; }
+
+    .feedback-box {
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+      display: none;
+    }
+    .feedback-box.show { display: block; }
+    .fb-ok { background: #ecfdf5; border: 1.5px solid #a7f3d0; color: #065f46; }
+    .fb-no { background: #fff1f2; border: 1.5px solid #fecdd3; color: #9f1239; }
+    .fb-hint { background: #fefce8; border: 1.5px solid #fde047; color: #854d0e; }
+
+    .hard-theme .fb-ok { background: rgba(16, 185, 129, 0.2); border-color: #34d399; color: #d1fae5; }
+    .hard-theme .fb-no { background: rgba(244, 63, 94, 0.25); border-color: #fb7185; color: #ffe4e6; }
+
+    /* Mini-game (Tab 4) */
+    .game-shell {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+      max-width: 760px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .game-hud {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: #faf8f5;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px 18px;
+      margin-bottom: 22px;
+      font-weight: 800;
+    }
+
+    .game-word-card {
+      background: linear-gradient(145deg, #eef2ff, #fdf2f8);
+      border: 2px solid #e0e7ff;
+      border-radius: 24px;
+      padding: 36px 20px;
+      margin-bottom: 22px;
+    }
+
+    .game-word {
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: #1e1b4b;
+      letter-spacing: -0.02em;
+    }
+
+    .game-meaning {
+      font-size: 0.94rem;
+      color: var(--muted);
+      margin-top: 6px;
+      font-weight: 600;
+    }
+
+    .game-btns {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .g-btn {
+      padding: 16px;
+      border-radius: 18px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: transform 0.12s, box-shadow 0.12s;
+    }
+    .g-btn:active { transform: scale(0.97); }
+    .g-n { background: var(--n-bg); color: var(--n-color); border-color: var(--n-border); }
+    .g-v { background: var(--v-bg); color: var(--v-color); border-color: var(--v-border); }
+    .g-adj { background: var(--adj-bg); color: var(--adj-color); border-color: var(--adj-border); }
+    .g-adv { background: var(--adv-bg); color: var(--adv-color); border-color: var(--adv-border); }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+
+  <div class="container">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo">W8</div>
+        <div>
+          <div class="brand-title">WordForm 8 Studio – HK1</div>
+          <div class="brand-sub">Tiếng Anh 8 Global Success • 49 Họ từ (Unit 1 – Unit 6)</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="sound-toggle" class="icon-btn active" title="Bật/tắt âm thanh hiệu ứng">🔊 Âm thanh: Bật</button>
+        <button id="reset-progress" class="icon-btn" title="Đặt lại tiến độ ôn tập">↺ Đặt lại tiến độ</button>
+      </div>
+    </header>
+
+    <!-- Smart Review Panel -->
+    <section class="smart-panel">
+      <div class="smart-top">
+        <div class="smart-title-wrap">
+          <div style="font-size: 1.7rem;">🧠</div>
+          <div>
+            <span class="smart-badge">Gợi ý Ôn tập Thông minh</span>
+            <div id="smart-advice" class="smart-advice">Đang phân tích tiến độ học tập của bạn...</div>
+          </div>
+        </div>
+        <div class="smart-btns">
+          <button id="btn-smart-fc" class="btn btn-primary">🃏 Ôn Flashcard từ yếu</button>
+          <button id="btn-smart-quiz" class="btn btn-rose">🎯 Luyện câu từ yếu</button>
+        </div>
+      </div>
+      <div id="unit-bars" class="unit-bars"></div>
+      <div id="smart-stats-row" class="smart-stats-row"></div>
+    </section>
+
+    <!-- Main Navigation Tabs -->
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="tab-cards">🗂️ Sơ đồ & Thẻ từ</button>
+      <button class="tab-btn" data-tab="tab-ppt">📽️ Bí kíp Nhận diện (PPT)</button>
+      <button class="tab-btn" data-tab="tab-practice">✍️ Luyện tập & 🔥 Hard Mode</button>
+      <button class="tab-btn" data-tab="tab-game">🎮 Thợ Săn Từ Loại</button>
+    </nav>
+
+    <!-- TAB 1: SƠ ĐỒ & THẺ TỪ -->
+    <section id="tab-cards" class="tab-section active">
+      <div class="controls-bar">
+        <div class="pill-group" id="unit-filter-cards"></div>
+        <div class="pill-group">
+          <button id="mode-grid-btn" class="pill active">🧩 Sơ đồ họ từ</button>
+          <button id="mode-fc-btn" class="pill">🃏 Thẻ từ Flashcard 3D</button>
+          <button id="recall-toggle" class="pill">👁️ Ẩn tự kiểm tra</button>
+        </div>
+      </div>
+
+      <div class="pos-legend" id="grid-toolbar">
+        <div class="legend-items">
+          <span class="pos-chip pos-n">N – Danh từ</span>
+          <span class="pos-chip pos-v">V – Động từ</span>
+          <span class="pos-chip pos-adj">Adj – Tính từ</span>
+          <span class="pos-chip pos-adv">Adv – Trạng từ</span>
+          <span style="font-size:0.8rem;color:var(--muted);">🔊 Bấm vào từng từ để nghe phát âm</span>
+        </div>
+        <div class="pill-group">
+          <select id="status-filter" class="pill" style="padding-right:16px;">
+            <option value="all">Tất cả trạng thái</option>
+            <option value="weak">🔴 Cần ôn gấp</option>
+            <option value="learning">🟡 Đang nhớ</option>
+            <option value="mastered">🟢 Đã thuộc</option>
+            <option value="unseen">⚪ Chưa học</option>
+          </select>
+          <input id="search-box" class="search-input" type="text" placeholder="🔍 Tìm gốc từ, nghĩa..." />
+        </div>
+      </div>
+
+      <!-- Mindmap Grid View -->
+      <div id="cards-grid" class="cards-grid"></div>
+
+      <!-- 3D Flashcard View -->
+      <div id="flashcard-view" class="flashcard-wrap hidden">
+        <div class="fc-meta">
+          <span id="fc-counter">Thẻ 1 / 49</span>
+          <div class="pill-group">
+            <button id="fc-shuffle" class="pill">🔀 Trộn thẻ</button>
+            <button id="fc-only-weak" class="pill">🔴 Chỉ thẻ chưa thuộc</button>
+          </div>
+        </div>
+        <div class="fc-scene" id="fc-scene">
+          <div class="fc-card" id="fc-card">
+            <div class="fc-face fc-front">
+              <span id="fc-unit-badge" class="unit-tag">Unit 1</span>
+              <div id="fc-root" class="fc-root">act</div>
+              <div id="fc-meaning" class="fc-meaning">hoạt động, năng động</div>
+              <button id="fc-speak-root" class="icon-btn" style="margin-top:16px;">🔊 Nghe gốc từ</button>
+              <div style="font-size:0.8rem;color:var(--muted);margin-top:22px;">Chạm vào thẻ hoặc nhấn <strong>Space</strong> để lật mặt sau</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                  <strong id="fc-back-title" style="font-size:1.15rem;color:#312e81;">act – hoạt động</strong>
+                  <span id="fc-back-status" class="status-badge st-unseen">Chưa học</span>
+                </div>
+                <div id="fc-back-rows" style="display:flex;flex-direction:column;gap:9px;"></div>
+              </div>
+              <div id="fc-tip" class="fc-tip">💡 Mẹo nhớ...</div>
+            </div>
+          </div>
+        </div>
+        <div class="fc-rate-row">
+          <button class="rate-btn rate-weak" data-rate="weak">😓 Chưa nhớ (Ôn gấp)</button>
+          <button class="rate-btn rate-mid" data-rate="learning">🤔 Hơi lơ mơ</button>
+          <button class="rate-btn rate-ok" data-rate="mastered">🌟 Đã thuộc</button>
+        </div>
+        <div class="fc-nav">
+          <button id="fc-prev" class="btn btn-soft">← Thẻ trước</button>
+          <span style="font-size:0.8rem;color:var(--muted);">Phím tắt: Space (lật) • ← / → (chuyển)</span>
+          <button id="fc-next" class="btn btn-primary">Thẻ tiếp →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: BÍ KÍP NHẬN DIỆN (SLIDE PPT) -->
+    <section id="tab-ppt" class="tab-section">
+      <div class="ppt-shell" id="ppt-shell">
+        <div class="ppt-toolbar">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <strong style="color:#312e81;">📽️ Slide Bí kíp Nhận diện Word Form</strong>
+            <span id="ppt-counter" class="unit-tag">Trang 1 / 8</span>
+          </div>
+          <div class="pill-group">
+            <span style="font-size:0.78rem;color:var(--muted);">Dùng phím ← / → để lật trang</span>
+            <button id="ppt-fullscreen" class="icon-btn">⛶ Toàn màn hình</button>
+          </div>
+        </div>
+        <div class="ppt-progress"><div id="ppt-progress-bar" class="ppt-progress-bar" style="width:12.5%"></div></div>
+        <div id="ppt-stage" class="ppt-stage"></div>
+        <div class="ppt-footer">
+          <button id="ppt-prev" class="btn btn-soft">← Trang trước</button>
+          <div id="ppt-dots" class="slide-dots"></div>
+          <button id="ppt-next" class="btn btn-primary">Trang sau →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: LUYỆN TẬP & HARD MODE -->
+    <section id="tab-practice" class="tab-section">
+      <div class="controls-bar">
+        <div class="pill-group" id="unit-filter-practice"></div>
+        <div class="pill-group">
+          <button id="pmode-mc" class="pill active">🔘 Trắc nghiệm</button>
+          <button id="pmode-type" class="pill">⌨️ Điền từ</button>
+          <button id="pmode-hard" class="pill">🔥 HARD MODE</button>
+        </div>
+      </div>
+
+      <div id="practice-box" class="practice-box">
+        <div class="q-meta">
+          <span id="q-progress">Câu 1 / 49 • Unit 1</span>
+          <div id="hard-hud" class="hard-hud hidden">
+            <span id="hard-lives">❤️❤️❤️</span>
+            <span id="hard-timer" class="timer-pill">⏱️ 15s</span>
+          </div>
+          <span id="q-score">Điểm: 0</span>
+        </div>
+
+        <div id="q-sentence" class="q-sentence"></div>
+
+        <div id="mc-area" class="mc-grid"></div>
+
+        <div id="typing-area" class="typing-row hidden">
+          <input id="typing-input" class="typing-input" type="text" autocomplete="off" placeholder="Gõ dạng đúng của từ rồi nhấn Enter..." />
+          <button id="typing-submit" class="btn btn-primary">Kiểm tra</button>
+        </div>
+
+        <div id="fb-hint" class="feedback-box fb-hint"></div>
+        <div id="fb-result" class="feedback-box"></div>
+
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;">
+          <button id="btn-hint" class="btn btn-soft">💡 Gợi ý công thức</button>
+          <div style="display:flex;gap:8px;">
+            <button id="btn-restart-quiz" class="btn btn-soft">↺ Làm lại</button>
+            <button id="btn-next-q" class="btn btn-primary hidden">Câu tiếp theo →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: MINI-GAME THỢ SĂN TỪ LOẠI -->
+    <section id="tab-game" class="tab-section">
+      <div class="game-shell">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px;">
+          <div style="text-align:left;">
+            <h2 style="font-size:1.35rem;color:#312e81;">🎮 Thợ Săn Từ Loại</h2>
+            <p style="font-size:0.86rem;color:var(--muted);">Nhìn mặt chữ & hậu tố, chọn đúng từ loại nhanh nhất có thể! (Phím 1–4)</p>
+          </div>
+          <div class="pill-group">
+            <button id="g-speed-normal" class="pill active">🐢 Thường (60s)</button>
+            <button id="g-speed-hard" class="pill">⚡ Khó (45s, sai -2s)</button>
+          </div>
+        </div>
+
+        <div class="game-hud">
+          <span>⏱️ <span id="g-time">60</span>s</span>
+          <span>⭐ Điểm: <span id="g-score">0</span></span>
+          <span>🔥 Combo: <span id="g-combo">0</span></span>
+          <span>🏆 Kỷ lục: <span id="g-best">0</span></span>
+        </div>
+
+        <div id="g-start-screen" style="padding:26px 10px;">
+          <div style="font-size:3rem;margin-bottom:10px;">🎯</div>
+          <p style="max-width:460px;margin:0 auto 18px;color:var(--muted);font-size:0.95rem;">
+            Rèn phản xạ nhận diện hậu tố <strong>Danh từ, Động từ, Tính từ, Trạng từ</strong> từ toàn bộ 49 họ từ Học kỳ 1.
+          </p>
+          <button id="g-start-btn" class="btn btn-primary" style="padding:14px 28px;font-size:1rem;">🚀 Bắt đầu săn từ!</button>
+        </div>
+
+        <div id="g-play-screen" class="hidden">
+          <div class="game-word-card">
+            <div id="g-word" class="game-word">creativity</div>
+            <div id="g-meaning" class="game-meaning">(Unit 1 • Gốc: create)</div>
+          </div>
+          <div class="game-btns">
+            <button class="g-btn g-n" data-pos="n">1. Danh từ (N)</button>
+            <button class="g-btn g-v" data-pos="v">2. Động từ (V)</button>
+            <button class="g-btn g-adj" data-pos="adj">3. Tính từ (Adj)</button>
+            <button class="g-btn g-adv" data-pos="adv">4. Trạng từ (Adv)</button>
+          </div>
+          <div id="g-feedback" style="min-height:26px;margin-top:14px;font-weight:700;font-size:0.92rem;"></div>
+        </div>
+
+        <div id="g-end-screen" class="hidden" style="padding:20px 10px;">
+          <div style="font-size:3rem;margin-bottom:8px;">🏆</div>
+          <h3 id="g-end-title" style="font-size:1.4rem;margin-bottom:8px;">Hết giờ!</h3>
+          <p id="g-end-summary" style="color:var(--muted);margin-bottom:18px;"></p>
+          <button id="g-replay-btn" class="btn btn-primary">Chơi lại ngay</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // ========================
+    // 1. DATASET (49 WORD FAMILIES – TIẾNG ANH 8 GLOBAL SUCCESS HK1)
+    // ========================
+    const UNITS = [
+      { id: 1, name: "Unit 1", title: "Leisure Time" },
+      { id: 2, name: "Unit 2", title: "Life in the Countryside" },
+      { id: 3, name: "Unit 3", title: "Teenagers" },
+      { id: 4, name: "Unit 4", title: "Ethnic Groups of Viet Nam" },
+      { id: 5, name: "Unit 5", title: "Our Customs and Traditions" },
+      { id: 6, name: "Unit 6", title: "Lifestyles" }
+    ];
+
+    const WORD_FAMILIES = [
+      // UNIT 1
+      { id:"act", unit:1, root:"act", meaning:"hoạt động, năng động", n:["action","activity","actor"], v:["act"], adj:["active"], adv:["actively"], tip:"-tion/-ity là Danh từ chỉ việc, -or là người; -ive là Tính từ." },
+      { id:"addict", unit:1, root:"addict", meaning:"nghiện, gây nghiện", n:["addiction","addict"], v:["addict"], adj:["addicted","addictive"], adv:[], tip:"addicted (người bị nghiện) ≠ addictive (trò chơi/chất gây nghiện)." },
+      { id:"bore", unit:1, root:"bore", meaning:"chán nản", n:["boredom"], v:["bore"], adj:["bored","boring"], adv:["boringly"], tip:"bored = cảm thấy chán (người); boring = gây nhàm chán (vật/việc)." },
+      { id:"communicate", unit:1, root:"communicate", meaning:"giao tiếp", n:["communication"], v:["communicate"], adj:["communicative"], adv:[], tip:"Động từ -ate đổi sang Danh từ -ation, Tính từ -ative." },
+      { id:"create", unit:1, root:"create", meaning:"sáng tạo", n:["creation","creativity","creator"], v:["create"], adj:["creative"], adv:["creatively"], tip:"creativity = tính sáng tạo; creator = người sáng tạo." },
+      { id:"improve", unit:1, root:"improve", meaning:"cải thiện", n:["improvement"], v:["improve"], adj:["improved"], adv:[], tip:"Thêm hậu tố -ment vào động từ improve thành Danh từ." },
+      { id:"prefer", unit:1, root:"prefer", meaning:"thích hơn", n:["preference"], v:["prefer"], adj:["preferable"], adv:["preferably"], tip:"Đuôi -ence là Danh từ; -able là Tính từ." },
+      { id:"relax", unit:1, root:"relax", meaning:"thư giãn", n:["relaxation"], v:["relax"], adj:["relaxed","relaxing"], adv:[], tip:"relaxed = cảm thấy thư giãn; relaxing = mang tính thư giãn." },
+
+      // UNIT 2
+      { id:"collect", unit:2, root:"collect", meaning:"sưu tầm, thu gom", n:["collection","collector"], v:["collect"], adj:["collective"], adv:["collectively"], tip:"collection = bộ sưu tập; collector = nhà sưu tầm." },
+      { id:"comfort", unit:2, root:"comfort", meaning:"thoải mái", n:["comfort"], v:["comfort"], adj:["comfortable","uncomfortable"], adv:["comfortably"], tip:"Cẩn thận ngữ cảnh phủ định: uncomfortable (không thoải mái)." },
+      { id:"convenient", unit:2, root:"convenient", meaning:"tiện lợi", n:["convenience","inconvenience"], v:[], adj:["convenient","inconvenient"], adv:["conveniently"], tip:"Đổi -t sang -ce để thành Danh từ. Tiền tố phủ định là in-." },
+      { id:"cultivate", unit:2, root:"cultivate", meaning:"canh tác, trồng trọt", n:["cultivation"], v:["cultivate"], adj:["cultivated"], adv:[], tip:"cultivation = việc canh tác; cultivated land = đất canh tác." },
+      { id:"farm", unit:2, root:"farm", meaning:"nông trại, làm nông", n:["farm","farmer","farming"], v:["farm"], adj:[], adv:[], tip:"farmer = nông dân; farming = nghề nông." },
+      { id:"friend", unit:2, root:"friend", meaning:"thân thiện", n:["friend","friendliness","friendship"], v:["befriend"], adj:["friendly","unfriendly"], adv:[], tip:"friendly có đuôi -ly nhưng là TÍNH TỪ (không phải trạng từ!)." },
+      { id:"generous", unit:2, root:"generous", meaning:"hào phóng", n:["generosity"], v:[], adj:["generous"], adv:["generously"], tip:"Đổi -ous thành -osity để tạo Danh từ generosity." },
+      { id:"peace", unit:2, root:"peace", meaning:"yên bình", n:["peace"], v:["pacify"], adj:["peaceful"], adv:["peacefully"], tip:"peace + ful = peaceful (Tính từ) + ly = peacefully (Trạng từ)." },
+      { id:"special", unit:2, root:"special", meaning:"đặc sản, đặc biệt", n:["specialty","specialist"], v:["specialize"], adj:["special"], adv:["specially"], tip:"specialty = đặc sản địa phương; specialist = chuyên gia." },
+
+      // UNIT 3
+      { id:"compete", unit:3, root:"compete", meaning:"thi đấu, cạnh tranh", n:["competition","competitor"], v:["compete"], adj:["competitive"], adv:["competitively"], tip:"competition = cuộc thi; competitor = thí sinh/đối thủ." },
+      { id:"concentrate", unit:3, root:"concentrate", meaning:"tập trung", n:["concentration"], v:["concentrate"], adj:["concentrated"], adv:[], tip:"concentrate on + V-ing/N; Danh từ là concentration." },
+      { id:"connect", unit:3, root:"connect", meaning:"kết nối", n:["connection"], v:["connect"], adj:["connected"], adv:[], tip:"connection = sự kết nối; connected = được kết nối." },
+      { id:"disappoint", unit:3, root:"disappoint", meaning:"thất vọng", n:["disappointment"], v:["disappoint"], adj:["disappointed","disappointing"], adv:["disappointingly"], tip:"disappointed (cảm giác thất vọng) ≠ disappointing (gây thất vọng)." },
+      { id:"expect", unit:3, root:"expect", meaning:"mong đợi", n:["expectation"], v:["expect"], adj:["expected","unexpected"], adv:["unexpectedly"], tip:"unexpectedly = một cách bất ngờ (hay gặp đầu câu hoặc sau V)." },
+      { id:"mature", unit:3, root:"mature", meaning:"trưởng thành", n:["maturity"], v:["mature"], adj:["mature","immature"], adv:["maturely"], tip:"Tiền tố phủ định trước chữ m là im- → immature." },
+      { id:"participate", unit:3, root:"participate", meaning:"tham gia", n:["participation","participant"], v:["participate"], adj:[], adv:[], tip:"participation = sự tham gia; participant = người tham gia." },
+      { id:"stress", unit:3, root:"stress", meaning:"căng thẳng", n:["stress"], v:["stress"], adj:["stressful","stressed"], adv:[], tip:"stressed (người bị áp lực) ≠ stressful (công việc/kỳ thi gây áp lực)." },
+
+      // UNIT 4
+      { id:"costume", unit:4, root:"costume", meaning:"trang phục", n:["costume"], v:[], adj:["costumed"], adv:[], tip:"costume = trang phục truyền thống; costumed = mặc trang phục." },
+      { id:"culture", unit:4, root:"culture", meaning:"văn hóa", n:["culture"], v:[], adj:["cultural"], adv:["culturally"], tip:"Bỏ -e thêm -al → cultural (thuộc về văn hóa)." },
+      { id:"diverse", unit:4, root:"diverse", meaning:"đa dạng", n:["diversity"], v:["diversify"], adj:["diverse"], adv:["diversely"], tip:"diversity = sự đa dạng; diversify = đa dạng hóa." },
+      { id:"ethnic", unit:4, root:"ethnic", meaning:"dân tộc", n:["ethnicity"], v:[], adj:["ethnic"], adv:["ethnically"], tip:"ethnic groups = các nhóm dân tộc; ethnicity = sắc tộc." },
+      { id:"mountain", unit:4, root:"mountain", meaning:"miền núi", n:["mountain","mountaineer"], v:[], adj:["mountainous"], adv:[], tip:"mountainous area/region = vùng miền núi." },
+      { id:"tradition", unit:4, root:"tradition", meaning:"truyền thống", n:["tradition"], v:[], adj:["traditional"], adv:["traditionally"], tip:"Traditionally, ... hay đứng đầu câu trước dấu phẩy." },
+      { id:"unique", unit:4, root:"unique", meaning:"độc đáo", n:["uniqueness"], v:[], adj:["unique"], adv:["uniquely"], tip:"Thêm -ness vào tính từ unique để tạo Danh từ uniqueness." },
+      { id:"weave", unit:4, root:"weave", meaning:"dệt vải", n:["weaver","weaving"], v:["weave"], adj:["woven"], adv:[], tip:"weaver = người dệt; weaving = nghề dệt; woven = được dệt." },
+
+      // UNIT 5
+      { id:"admire", unit:5, root:"admire", meaning:"ngưỡng mộ", n:["admiration","admirer"], v:["admire"], adj:["admirable"], adv:["admirably"], tip:"admiration = sự ngưỡng mộ; admirable = đáng ngưỡng mộ." },
+      { id:"believe", unit:5, root:"believe", meaning:"tin tưởng", n:["belief"], v:["believe"], adj:["believable","unbelievable"], adv:["unbelievably"], tip:"Danh từ của believe đổi -ve thành -f → belief." },
+      { id:"celebrate", unit:5, root:"celebrate", meaning:"tổ chức kỷ niệm", n:["celebration","celebrity"], v:["celebrate"], adj:["celebratory"], adv:[], tip:"celebration = lễ kỷ niệm; celebrity = người nổi tiếng." },
+      { id:"custom", unit:5, root:"custom", meaning:"phong tục", n:["custom"], v:["customize"], adj:["customary"], adv:["customarily"], tip:"customary = theo phong tục (It is customary to...)." },
+      { id:"decorate", unit:5, root:"decorate", meaning:"trang trí", n:["decoration","decorator"], v:["decorate"], adj:["decorative"], adv:["decoratively"], tip:"decoration = đồ/sự trang trí; decorative = mang tính trang trí." },
+      { id:"longevity", unit:5, root:"longevity", meaning:"trường thọ", n:["longevity"], v:[], adj:["long"], adv:[], tip:"wish for longevity = cầu chúc trường thọ." },
+      { id:"pray", unit:5, root:"pray", meaning:"cầu nguyện", n:["prayer"], v:["pray"], adj:[], adv:[], tip:"pray (V) = cầu nguyện; prayer (N) = lời cầu nguyện." },
+      { id:"respect", unit:5, root:"respect", meaning:"tôn trọng", n:["respect"], v:["respect"], adj:["respectful","respectable"], adv:["respectfully"], tip:"respectful = tỏ ra tôn trọng; respectable = đáng kính." },
+
+      // UNIT 6
+      { id:"common", unit:6, root:"common", meaning:"phổ biến", n:["commonality"], v:[], adj:["common","uncommon"], adv:["commonly"], tip:"commonly = một cách phổ biến; uncommon = không phổ biến." },
+      { id:"differ", unit:6, root:"differ", meaning:"khác biệt", n:["difference"], v:["differ"], adj:["different"], adv:["differently"], tip:"differ (V) → difference (N) → different (Adj) → differently (Adv)." },
+      { id:"experience", unit:6, root:"experience", meaning:"trải nghiệm, kinh nghiệm", n:["experience"], v:["experience"], adj:["experienced","inexperienced"], adv:[], tip:"experienced = có kinh nghiệm; inexperienced = thiếu kinh nghiệm." },
+      { id:"greet", unit:6, root:"greet", meaning:"chào hỏi", n:["greeting"], v:["greet"], adj:[], adv:[], tip:"greeting = lời chào / cách chào hỏi." },
+      { id:"habit", unit:6, root:"habit", meaning:"thói quen", n:["habit"], v:[], adj:["habitual"], adv:["habitually"], tip:"habitual = thuộc về thói quen; habitually = theo thói quen." },
+      { id:"interact", unit:6, root:"interact", meaning:"tương tác", n:["interaction"], v:["interact"], adj:["interactive"], adv:["interactively"], tip:"interactive lessons = bài học có tính tương tác." },
+      { id:"native", unit:6, root:"native", meaning:"bản địa", n:["native"], v:[], adj:["native"], adv:["natively"], tip:"native art/speaker = nghệ thuật/người bản địa." },
+      { id:"serve", unit:6, root:"serve", meaning:"phục vụ", n:["service","servant"], v:["serve"], adj:[], adv:[], tip:"service = dịch vụ; servant = người hầu." }
+    ];
+
+    // 49 CONTEXTUAL PRACTICE QUESTIONS (1 per word family, trap flags for Hard Mode)
+    const QUESTIONS = [
+      // U1
+      { id:"act", unit:1, trap:false, s:"Playing sports is a great outdoor ___ for teenagers.", root:"act", ans:"activity", opts:["act","active","activity","actively"], hint:"Sau 'a + Adj (great outdoor)' cần một Danh từ số ít.", exp:"Sau cụm 'a great outdoor' cần Danh từ chỉ hoạt động → activity." },
+      { id:"addict", unit:1, trap:true, s:"Many teens become ___ to online games if they don't manage their time.", root:"addict", ans:"addicted", opts:["addict","addiction","addicted","addictive"], hint:"Sau động từ nối 'become' + 'to' chỉ trạng thái của NGƯỜI → dùng Adj đuôi -ed.", exp:"become addicted to (bị nghiện) chỉ cảm giác/trạng thái của người." },
+      { id:"bore", unit:1, trap:true, s:"This documentary is so ___ that I almost fell asleep.", root:"bore", ans:"boring", opts:["bore","bored","boring","boredom"], hint:"Chủ ngữ là vật/việc ('This documentary') → dùng Adj đuôi -ing.", exp:"Miêu tả tính chất gây nhàm chán của bộ phim → boring." },
+      { id:"communicate", unit:1, trap:false, s:"Face-to-face ___ helps strengthen family bonds.", root:"communicate", ans:"communication", opts:["communicate","communication","communicative","communicated"], hint:"Đứng sau tính từ ghép 'Face-to-face' làm chủ ngữ → cần Danh từ.", exp:"Cần Danh từ làm chủ ngữ: Face-to-face communication (giao tiếp trực tiếp)." },
+      { id:"create", unit:1, trap:false, s:"Doing DIY projects helps boost your ___.", root:"create", ans:"creativity", opts:["create","creative","creativity","creatively"], hint:"Sau tính từ sở hữu 'your' cần một Danh từ.", exp:"Sau 'your' cần Danh từ chỉ khả năng sáng tạo → creativity." },
+      { id:"improve", unit:1, trap:false, s:"There has been a noticeable ___ in his English speaking skills.", root:"improve", ans:"improvement", opts:["improve","improved","improvement","improving"], hint:"Sau 'a + Adj (noticeable)' cần một Danh từ.", exp:"a noticeable improvement = sự cải thiện rõ rệt." },
+      { id:"prefer", unit:1, trap:false, s:"Do you have a ___ for indoor or outdoor leisure activities?", root:"prefer", ans:"preference", opts:["prefer","preference","preferable","preferably"], hint:"Sau mạo từ 'a' và trước 'for' cần một Danh từ.", exp:"have a preference for = có sự yêu thích hơn đối với..." },
+      { id:"relax", unit:1, trap:true, s:"Listening to soft music is a very ___ way to spend the evening.", root:"relax", ans:"relaxing", opts:["relax","relaxation","relaxed","relaxing"], hint:"Đứng trước danh từ 'way' (chỉ cách thức/vật) → dùng Adj đuôi -ing.", exp:"a relaxing way = một cách mang tính thư giãn." },
+
+      // U2
+      { id:"collect", unit:2, trap:true, s:"My uncle is a passionate stamp ___ with over 500 stamps.", root:"collect", ans:"collector", opts:["collect","collection","collector","collective"], hint:"Chủ ngữ là 'My uncle' (chỉ NGƯỜI) → chọn Danh từ chỉ người.", exp:"stamp collector = người sưu tầm tem." },
+      { id:"comfort", unit:2, trap:true, s:"The wooden chair was so ___ that I couldn't sit on it for long.", root:"comfort", ans:"uncomfortable", opts:["comfort","comfortable","uncomfortable","comfortably"], hint:"Đọc vế sau 'couldn't sit for long' → cần Tính từ mang nghĩa PHỦ ĐỊNH.", exp:"Ngữ cảnh không thể ngồi lâu → uncomfortable (không thoải mái)." },
+      { id:"convenient", unit:2, trap:true, s:"Living far from the market is quite ___ for elderly people.", root:"convenient", ans:"inconvenient", opts:["convenience","convenient","inconvenient","conveniently"], hint:"Sống xa chợ → cần Tính từ mang nghĩa PHỦ ĐỊNH sau 'is quite'.", exp:"Sống xa chợ gây bất tiện → inconvenient." },
+      { id:"cultivate", unit:2, trap:false, s:"Rice ___ is the main source of income in this village.", root:"cultivate", ans:"cultivation", opts:["cultivate","cultivation","cultivated","cultivating"], hint:"Đứng đầu câu làm chủ ngữ ghép 'Rice ___' → cần Danh từ.", exp:"Rice cultivation = việc trồng lúa." },
+      { id:"farm", unit:2, trap:false, s:"The local ___ wake up at 5 a.m. to harvest the crops.", root:"farm", ans:"farmers", opts:["farm","farming","farmers","farmed"], hint:"Động từ 'wake' chia số nhiều và hành động của người → Danh từ chỉ người số nhiều.", exp:"The local farmers = những người nông dân địa phương." },
+      { id:"friend", unit:2, trap:true, s:"People in the countryside are always warm and ___ to visitors.", root:"friend", ans:"friendly", opts:["friend","friendship","friendly","friendliness"], hint:"Song song với tính từ 'warm' sau 'are' → cần Tính từ.", exp:"friendly tuy có đuôi -ly nhưng là Tính từ (thân thiện)." },
+      { id:"generous", unit:2, trap:false, s:"We were deeply touched by the villagers' ___.", root:"generous", ans:"generosity", opts:["generous","generosity","generously","generousness"], hint:"Sau sở hữu cách 'villagers'' cần một Danh từ.", exp:"villagers' generosity = sự hào phóng của dân làng." },
+      { id:"peace", unit:2, trap:false, s:"The children played ___ in the green paddy fields.", root:"peace", ans:"peacefully", opts:["peace","peaceful","peacefully","pacify"], hint:"Bổ nghĩa cho động từ thường 'played' → cần Trạng từ.", exp:"played peacefully = chơi đùa một cách yên bình." },
+      { id:"special", unit:2, trap:true, s:"Banh Pia is a famous local ___ of Soc Trang province.", root:"special", ans:"specialty", opts:["special","specially","specialty","specialist"], hint:"Sau 'a famous local' cần Danh từ chỉ đặc sản.", exp:"local specialty = đặc sản địa phương." },
+
+      // U3
+      { id:"compete", unit:3, trap:true, s:"Over 200 ___ took part in the school robotics contest.", root:"compete", ans:"competitors", opts:["compete","competition","competitors","competitive"], hint:"Sau 'Over 200' + 'took part in' → Danh từ chỉ NGƯỜI số nhiều.", exp:"competitors = các thí sinh / đối thủ tham gia." },
+      { id:"concentrate", unit:3, trap:false, s:"Turn off notifications to keep your ___ while studying.", root:"concentrate", ans:"concentration", opts:["concentrate","concentration","concentrated","concentrating"], hint:"Sau tính từ sở hữu 'your' cần một Danh từ.", exp:"keep your concentration = giữ sự tập trung." },
+      { id:"connect", unit:3, trap:false, s:"A weak Wi-Fi ___ made it hard to join the online class.", root:"connect", ans:"connection", opts:["connect","connected","connection","connecting"], hint:"Sau 'A weak Wi-Fi' cần một Danh từ làm chủ ngữ.", exp:"Wi-Fi connection = kết nối Wi-Fi." },
+      { id:"disappoint", unit:3, trap:true, s:"She felt ___ when her team lost the final match.", root:"disappoint", ans:"disappointed", opts:["disappoint","disappointment","disappointed","disappointing"], hint:"Sau động từ nối 'felt' chỉ cảm xúc của NGƯỜI ('She') → Adj đuôi -ed.", exp:"felt disappointed = cảm thấy thất vọng." },
+      { id:"expect", unit:3, trap:true, s:"___, it started pouring right before the outdoor concert.", root:"expect", ans:"unexpectedly", opts:["expect","expectation","unexpected","unexpectedly"], hint:"Đứng đầu câu trước dấu phẩy + ngữ cảnh bất ngờ → Trạng từ phủ định.", exp:"Unexpectedly, ... = Một cách bất ngờ, ..." },
+      { id:"mature", unit:3, trap:true, s:"Don't act in such an ___ way; you are in grade 8 now!", root:"mature", ans:"immature", opts:["mature","maturity","immature","maturely"], hint:"Trước danh từ 'way' và sau 'an' + ngữ cảnh khuyên răn → Tính từ phủ định bắt đầu bằng nguyên âm.", exp:"an immature way = cách cư xử thiếu trưởng thành." },
+      { id:"participate", unit:3, trap:true, s:"Each ___ will receive a certificate at the end of the workshop.", root:"participate", ans:"participant", opts:["participate","participation","participant","participating"], hint:"Sau 'Each' + nhận giấy chứng nhận → Danh từ chỉ NGƯỜI số ít.", exp:"Each participant = Mỗi người tham gia." },
+      { id:"stress", unit:3, trap:true, s:"Preparing for final exams can be very ___ for students.", root:"stress", ans:"stressful", opts:["stress","stressed","stressful","stressing"], hint:"Chủ ngữ là việc 'Preparing for final exams' → Adj chỉ tính chất gây căng thẳng.", exp:"stressful = gây căng thẳng (dùng cho sự việc)." },
+
+      // U4
+      { id:"costume", unit:4, trap:false, s:"The H'Mong people wear colorful traditional ___ during festivals.", root:"costume", ans:"costumes", opts:["costume","costumes","costumed","costuming"], hint:"Sau tính từ 'colorful traditional' cần Danh từ số nhiều.", exp:"traditional costumes = trang phục truyền thống." },
+      { id:"culture", unit:4, trap:false, s:"Gong performances are a unique ___ heritage of the Central Highlands.", root:"culture", ans:"cultural", opts:["culture","cultural","culturally","cultures"], hint:"Đứng trước danh từ 'heritage' → cần Tính từ.", exp:"cultural heritage = di sản văn hóa." },
+      { id:"diverse", unit:4, trap:false, s:"Viet Nam is famous for its rich cultural ___.", root:"diverse", ans:"diversity", opts:["diverse","diversity","diversify","diversely"], hint:"Sau 'its rich cultural' cần một Danh từ.", exp:"cultural diversity = sự đa dạng văn hóa." },
+      { id:"ethnic", unit:4, trap:false, s:"There are 54 ___ groups living together in Viet Nam.", root:"ethnic", ans:"ethnic", opts:["ethnic","ethnicity","ethnically","ethnics"], hint:"Đứng trước danh từ 'groups' → cần Tính từ.", exp:"ethnic groups = các nhóm dân tộc." },
+      { id:"mountain", unit:4, trap:false, s:"Terraced fields are a common sight in ___ regions.", root:"mountain", ans:"mountainous", opts:["mountain","mountaineer","mountainous","mountains"], hint:"Đứng trước danh từ 'regions' → cần Tính từ.", exp:"mountainous regions = các vùng miền núi." },
+      { id:"tradition", unit:4, trap:false, s:"___, the Thai people live in stilt houses.", root:"tradition", ans:"traditionally", opts:["tradition","traditional","traditionally","traditions"], hint:"Đứng đầu câu trước dấu phẩy → cần Trạng từ.", exp:"Traditionally, ... = Theo truyền thống, ..." },
+      { id:"unique", unit:4, trap:false, s:"Tourists admire the ___ of the Cham pottery village.", root:"unique", ans:"uniqueness", opts:["unique","uniqueness","uniquely","uniques"], hint:"Sau mạo từ 'the' và trước 'of' → cần Danh từ.", exp:"the uniqueness of = sự độc đáo của..." },
+      { id:"weave", unit:4, trap:true, s:"Skilled ___ spend days creating intricate brocade patterns.", root:"weave", ans:"weavers", opts:["weave","weaving","weavers","woven"], hint:"Động từ 'spend' số nhiều + chủ thể thực hiện hành động → Danh từ chỉ NGƯỜI số nhiều.", exp:"Skilled weavers = những người thợ dệt lành nghề." },
+
+      // U5
+      { id:"admire", unit:5, trap:false, s:"We looked at the ancient temple with great ___.", root:"admire", ans:"admiration", opts:["admire","admiration","admirable","admirably"], hint:"Sau giới từ 'with' + tính từ 'great' → cần Danh từ.", exp:"with great admiration = với sự ngưỡng mộ lớn." },
+      { id:"believe", unit:5, trap:true, s:"The lion dance performance was ___ exciting!", root:"believe", ans:"unbelievably", opts:["believe","belief","believable","unbelievably"], hint:"Đứng trước tính từ 'exciting' để nhấn mạnh mức độ → cần Trạng từ.", exp:"unbelievably exciting = thú vị đến mức khó tin." },
+      { id:"celebrate", unit:5, trap:false, s:"Tet is the biggest family ___ of the year in Viet Nam.", root:"celebrate", ans:"celebration", opts:["celebrate","celebration","celebrity","celebratory"], hint:"Sau 'the biggest family' → cần Danh từ chỉ sự kiện.", exp:"family celebration = dịp lễ kỷ niệm gia đình." },
+      { id:"custom", unit:5, trap:false, s:"It is ___ to take off your shoes before entering a Japanese home.", root:"custom", ans:"customary", opts:["custom","customize","customary","customarily"], hint:"Cấu trúc 'It is + Adj + to V' → cần Tính từ.", exp:"It is customary to... = Theo phong tục thì..." },
+      { id:"decorate", unit:5, trap:false, s:"People buy peach blossoms as ___ for Lunar New Year.", root:"decorate", ans:"decorations", opts:["decorate","decorator","decorations","decorative"], hint:"Sau giới từ 'as' cần Danh từ chỉ đồ trang trí.", exp:"as decorations = làm đồ trang trí." },
+      { id:"longevity", unit:5, trap:false, s:"Children wish their grandparents good health and ___.", root:"longevity", ans:"longevity", opts:["long","longer","longevity","length"], hint:"Song song với danh từ 'good health' sau 'and' → cần Danh từ.", exp:"good health and longevity = sức khỏe dồi dào và trường thọ." },
+      { id:"pray", unit:5, trap:false, s:"Many families go to the pagoda to say a ___ for peace.", root:"pray", ans:"prayer", opts:["pray","prayer","praying","prayed"], hint:"Sau mạo từ 'a' cần một Danh từ số ít.", exp:"say a prayer = đọc lời cầu nguyện." },
+      { id:"respect", unit:5, trap:false, s:"Younger people should speak ___ to their elders.", root:"respect", ans:"respectfully", opts:["respect","respectful","respectable","respectfully"], hint:"Bổ nghĩa cho động từ thường 'speak' → cần Trạng từ.", exp:"speak respectfully = nói chuyện một cách lễ phép, tôn trọng." },
+
+      // U6
+      { id:"common", unit:6, trap:false, s:"Pho is ___ eaten for breakfast across Viet Nam.", root:"common", ans:"commonly", opts:["common","uncommon","commonality","commonly"], hint:"Đứng giữa 'is' và phân từ 'eaten' để bổ nghĩa cho động từ → cần Trạng từ.", exp:"is commonly eaten = thường/phổ biến được ăn." },
+      { id:"differ", unit:6, trap:false, s:"There is a big ___ between urban and rural lifestyles.", root:"differ", ans:"difference", opts:["differ","difference","different","differently"], hint:"Sau 'a big' cần một Danh từ số ít.", exp:"a big difference = một sự khác biệt lớn." },
+      { id:"experience", unit:6, trap:true, s:"He is still ___ in cooking, so he often burns the food.", root:"experience", ans:"inexperienced", opts:["experience","experienced","inexperienced","experiencing"], hint:"Đọc vế sau 'often burns the food' → Tính từ mang nghĩa PHỦ ĐỊNH.", exp:"inexperienced = thiếu kinh nghiệm." },
+      { id:"greet", unit:6, trap:false, s:"Bowing is a polite form of ___ in Japan and Korea.", root:"greet", ans:"greeting", opts:["greet","greeting","greeted","greets"], hint:"Sau giới từ 'of' cần một Danh từ.", exp:"form of greeting = hình thức chào hỏi." },
+      { id:"habit", unit:6, trap:false, s:"She ___ drinks a glass of warm water every morning.", root:"habit", ans:"habitually", opts:["habit","habitual","habitually","habits"], hint:"Đứng trước động từ thường 'drinks' để bổ nghĩa → cần Trạng từ.", exp:"habitually drinks = uống theo thói quen." },
+      { id:"interact", unit:6, trap:false, s:"Online learning platforms now offer very ___ lessons.", root:"interact", ans:"interactive", opts:["interact","interaction","interactive","interactively"], hint:"Đứng sau 'very' và trước danh từ 'lessons' → cần Tính từ.", exp:"interactive lessons = bài học tương tác." },
+      { id:"native", unit:6, trap:false, s:"We visited a museum showcasing ___ Alaskan art.", root:"native", ans:"native", opts:["native","natively","natives","nation"], hint:"Đứng trước cụm danh từ 'Alaskan art' → cần Tính từ.", exp:"native Alaskan art = nghệ thuật bản địa Alaska." },
+      { id:"serve", unit:6, trap:false, s:"Fast food restaurants are known for their quick ___.", root:"serve", ans:"service", opts:["serve","servant","service","serving"], hint:"Sau 'their quick' cần một Danh từ chỉ dịch vụ.", exp:"quick service = dịch vụ nhanh chóng." }
+    ];
+
+    // ========================
+    // 2. STATE & STORAGE
+    // ========================
+    const STORAGE_KEY = "wf8_hk1_mastery_v2";
+    const BEST_KEY = "wf8_hk1_game_best_v2";
+
+    let mastery = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    let gameBest = Number(localStorage.getItem(BEST_KEY) || 0);
+    let soundOn = true;
+
+    // UI states
+    let selectedCardUnit = 0; // 0 = all
+    let cardViewMode = "grid"; // grid | flashcard
+    let recallMode = false;
+    let fcList = [...WORD_FAMILIES];
+    let fcIndex = 0;
+    let fcOnlyWeak = false;
+
+    let pptIndex = 0;
+    let suffixFilter = "all";
+
+    let practiceUnit = 0; // 0 = all, -1 = weak
+    let practiceMode = "mc"; // mc | type | hard
+    let qList = [];
+    let qIdx = 0;
+    let qScore = 0;
+    let qAnswered = false;
+    let hardLives = 3;
+    let hardTimerId = null;
+    let hardTimeLeft = 15;
+
+    let gameSpeed = "normal"; // normal | hard
+    let gTimerId = null;
+    let gTime = 60;
+    let gScore = 0;
+    let gCombo = 0;
+    let gCurrent = null;
+    let gPlaying = false;
+
+    function saveMastery() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(mastery));
+      renderSmartPanel();
+    }
+
+    function getStatus(id) {
+      return mastery[id] || "unseen";
+    }
+
+    function setStatus(id, st) {
+      mastery[id] = st;
+      saveMastery();
+    }
+
+    // ========================
+    // 3. WEB AUDIO & TTS & CONFETTI
+    // ========================
+    let audioCtx = null;
+    function playTone(type) {
+      if (!soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === "ok") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.12);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          osc.start(now); osc.stop(now + 0.25);
+        } else if (type === "no") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.exponentialRampToValueAtTime(160, now + 0.16);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+          osc.start(now); osc.stop(now + 0.22);
+        } else if (type === "flip") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(420, now);
+          osc.frequency.exponentialRampToValueAtTime(580, now + 0.08);
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+          osc.start(now); osc.stop(now + 0.11);
+        } else if (type === "win") {
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.connect(g); g.connect(audioCtx.destination);
+            o.type = "sine";
+            o.frequency.setValueAtTime(f, now + i * 0.09);
+            g.gain.setValueAtTime(0.11, now + i * 0.09);
+            g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.25);
+            o.start(now + i * 0.09); o.stop(now + i * 0.09 + 0.26);
+          });
+        }
+      } catch (e) {}
+    }
+
+    function speakWord(word) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(word);
+      u.lang = "en-US";
+      u.rate = 0.92;
+      window.speechSynthesis.speak(u);
+    }
+
+    function launchConfetti() {
+      const canvas = document.getElementById("confetti-canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ["#f43f5e","#8b5cf6","#3b82f6","#10b981","#f59e0b","#ec4899"];
+      const parts = Array.from({length: 90}, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 140,
+        r: 4 + Math.random() * 5,
+        dx: (Math.random() - 0.5) * 4,
+        dy: 2.5 + Math.random() * 4.5,
+        c: colors[Math.floor(Math.random() * colors.length)],
+        rot: Math.random() * 360,
+        dr: (Math.random() - 0.5) * 10
+      }));
+      let frame = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        parts.forEach(p => {
+          p.x += p.dx; p.y += p.dy; p.rot += p.dr;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot * Math.PI / 180);
+          ctx.fillStyle = p.c;
+          ctx.fillRect(-p.r, -p.r/2, p.r*2, p.r);
+          ctx.restore();
+        });
+        frame++;
+        if (frame < 110) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      draw();
+      playTone("win");
+    }
+
+    // ========================
+    // 4. SUFFIX HIGHLIGHTER
+    // ========================
+    const SUFFIX_RULES = [
+      "ation","ition","tion","sion","ment","ness","ship","ity","ance","ence","dom","ery","eer","ist","ant","ent","or","er","ing",
+      "ative","itive","able","ible","ical","ous","ful","less","ive","al","ary","ed","ly","ize","ify","ate"
+    ];
+
+    function highlightSuffix(word) {
+      for (const suf of SUFFIX_RULES) {
+        if (word.length > suf.length + 2 && word.endsWith(suf)) {
+          const stem = word.slice(0, word.length - suf.length);
+          return `${stem}<span class="suffix-hl">${suf}</span>`;
+        }
+      }
+      return word;
+    }
+
+    // ========================
+    // 5. SMART REVIEW PANEL
+    // ========================
+    function renderSmartPanel() {
+      let counts = { unseen: 0, weak: 0, learning: 0, mastered: 0 };
+      WORD_FAMILIES.forEach(w => counts[getStatus(w.id)]++);
+
+      const barsEl = document.getElementById("unit-bars");
+      barsEl.innerHTML = UNITS.map(u => {
+        const list = WORD_FAMILIES.filter(w => w.unit === u.id);
+        const done = list.filter(w => getStatus(w.id) === "mastered").length;
+        const pct = Math.round((done / list.length) * 100);
+        return `
+          <div class="unit-mini" onclick="jumpToUnit(${u.id})" title="${u.title}">
+            <div class="unit-mini-head">
+              <span>${u.name}</span>
+              <span style="color:#4f46e5;">${pct}%</span>
+            </div>
+            <div class="mini-track"><div class="mini-fill" style="width:${pct}%"></div></div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("smart-stats-row").innerHTML = `
+        <span class="stat-pill"><span class="dot dot-mastered"></span> Đã thuộc: ${counts.mastered}/49</span>
+        <span class="stat-pill"><span class="dot dot-learning"></span> Đang nhớ: ${counts.learning}</span>
+        <span class="stat-pill"><span class="dot dot-weak"></span> Cần ôn gấp: ${counts.weak}</span>
+        <span class="stat-pill"><span class="dot dot-unseen"></span> Chưa học: ${counts.unseen}</span>
+      `;
+
+      const adviceEl = document.getElementById("smart-advice");
+      if (counts.weak > 0) {
+        const sample = WORD_FAMILIES.filter(w => getStatus(w.id) === "weak").slice(0, 3).map(w => `<strong>${w.root}</strong>`).join(", ");
+        adviceEl.innerHTML = `Bạn có <strong>${counts.weak} họ từ cần ôn gấp</strong> (như ${sample}). Hãy ưu tiên ôn Flashcard hoặc luyện ngay nhóm từ này để nhớ sâu!`;
+      } else if (counts.mastered === WORD_FAMILIES.length) {
+        adviceEl.innerHTML = `Xuất sắc! Bạn đã chinh phục <strong>49/49 họ từ HK1</strong>. Thử sức ngay với 🔥 <strong>Hard Mode</strong> hoặc <strong>Thợ Săn Từ Loại (Khó)</strong> nhé!`;
+      } else if (counts.learning > 0) {
+        adviceEl.innerHTML = `Bạn đang có <strong>${counts.learning} họ từ đang nhớ</strong> và <strong>${counts.unseen} từ chưa học</strong>. Lật nhanh Flashcard để chuyển sang Đã thuộc nào!`;
+      } else {
+        adviceEl.innerHTML = `Bắt đầu từ <strong>Unit 1 (Leisure Time)</strong> với chế độ Sơ đồ họ từ hoặc mở <strong>Slide Bí kíp (PPT)</strong> để nắm công thức trước khi luyện bài.`;
+      }
+    }
+
+    function jumpToUnit(uid) {
+      switchTab("tab-cards");
+      selectedCardUnit = uid;
+      renderUnitFilters();
+      renderCards();
+      refreshFlashcards();
+    }
+
+    // ========================
+    // 6. TAB 1: SƠ ĐỒ & FLASHCARDS
+    // ========================
+    function renderUnitFilters() {
+      const container = document.getElementById("unit-filter-cards");
+      let html = `<button class="pill ${selectedCardUnit===0?'active':''}" onclick="setCardUnit(0)">Tất cả (49)</button>`;
+      UNITS.forEach(u => {
+        html += `<button class="pill ${selectedCardUnit===u.id?'active':''}" onclick="setCardUnit(${u.id})">${u.name}</button>`;
+      });
+      container.innerHTML = html;
+
+      const pCont = document.getElementById("unit-filter-practice");
+      let pHtml = `<button class="pill ${practiceUnit===0?'active':''}" onclick="setPracticeUnit(0)">Tất cả</button>`;
+      pHtml += `<button class="pill ${practiceUnit===-1?'active-rose':''}" onclick="setPracticeUnit(-1)">🔴 Từ yếu</button>`;
+      UNITS.forEach(u => {
+        pHtml += `<button class="pill ${practiceUnit===u.id?'active':''}" onclick="setPracticeUnit(${u.id})">${u.name}</button>`;
+      });
+      pCont.innerHTML = pHtml;
+    }
+
+    function setCardUnit(uid) {
+      selectedCardUnit = uid;
+      renderUnitFilters();
+      renderCards();
+      refreshFlashcards();
+    }
+
+    function cycleStatus(id) {
+      const order = ["unseen", "weak", "learning", "mastered"];
+      const next = order[(order.indexOf(getStatus(id)) + 1) % order.length];
+      setStatus(id, next);
+      renderCards();
+      playTone("flip");
+    }
+
+    function statusMeta(st) {
+      if (st === "weak") return { label: "Cần ôn gấp", cls: "st-weak" };
+      if (st === "learning") return { label: "Đang nhớ", cls: "st-learning" };
+      if (st === "mastered") return { label: "Đã thuộc", cls: "st-mastered" };
+      return { label: "Chưa học", cls: "st-unseen" };
+    }
+
+    function renderPosRow(label, cls, words) {
+      const content = words.length
+        ? words.map(w => `<button class="word-btn ${cls}" onclick="event.stopPropagation(); this.classList.add('revealed'); speakWord('${w}')">${highlightSuffix(w)}</button>`).join("")
+        : `<span class="dash-empty">—</span>`;
+      return `
+        <div class="pos-row">
+          <span class="pos-label pos-${cls}">${label}</span>
+          <div class="word-tokens">${content}</div>
+        </div>
+      `;
+    }
+
+    function renderCards() {
+      const grid = document.getElementById("cards-grid");
+      const q = document.getElementById("search-box").value.trim().toLowerCase();
+      const stFilter = document.getElementById("status-filter").value;
+
+      const filtered = WORD_FAMILIES.filter(w => {
+        if (selectedCardUnit !== 0 && w.unit !== selectedCardUnit) return false;
+        if (stFilter !== "all" && getStatus(w.id) !== stFilter) return false;
+        if (q) {
+          const blob = [w.root, w.meaning, ...w.n, ...w.v, ...w.adj, ...w.adv].join(" ").toLowerCase();
+          if (!blob.includes(q)) return false;
+        }
+        return true;
+      });
+
+      grid.classList.toggle("recall-hide", recallMode);
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--muted);">Không tìm thấy họ từ phù hợp bộ lọc.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(w => {
+        const sm = statusMeta(getStatus(w.id));
+        return `
+          <article class="word-card">
+            <div class="card-head">
+              <div>
+                <div class="root-word">
+                  <span>${w.root}</span>
+                  <button class="icon-btn" style="padding:2px 8px;font-size:0.75rem;" onclick="speakWord('${w.root}')">🔊</button>
+                </div>
+                <div class="meaning">${w.meaning}</div>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px;">
+                <span class="unit-tag">Unit ${w.unit}</span>
+                <span class="status-badge ${sm.cls}" onclick="cycleStatus('${w.id}')" title="Bấm để đổi trạng thái học">${sm.label}</span>
+              </div>
+            </div>
+            ${renderPosRow("N", "n", w.n)}
+            ${renderPosRow("V", "v", w.v)}
+            ${renderPosRow("Adj", "adj", w.adj)}
+            ${renderPosRow("Adv", "adv", w.adv)}
+          </article>
+        `;
+      }).join("");
+    }
+
+    function refreshFlashcards() {
+      let list = WORD_FAMILIES.filter(w => selectedCardUnit === 0 || w.unit === selectedCardUnit);
+      if (fcOnlyWeak) {
+        const weak = list.filter(w => getStatus(w.id) !== "mastered");
+        if (weak.length) list = weak;
+      }
+      fcList = list.length ? list : [...WORD_FAMILIES];
+      if (fcIndex >= fcList.length) fcIndex = 0;
+      renderFlashcard();
+    }
+
+    function renderFlashcard() {
+      const w = fcList[fcIndex];
+      if (!w) return;
+      document.getElementById("fc-card").classList.remove("flipped");
+      document.getElementById("fc-counter").textContent = `Thẻ ${fcIndex + 1} / ${fcList.length}`;
+      document.getElementById("fc-unit-badge").textContent = `Unit ${w.unit} • ${UNITS[w.unit-1].title}`;
+      document.getElementById("fc-root").textContent = w.root;
+      document.getElementById("fc-meaning").textContent = w.meaning;
+      document.getElementById("fc-back-title").textContent = `${w.root} – ${w.meaning}`;
+      const sm = statusMeta(getStatus(w.id));
+      const stEl = document.getElementById("fc-back-status");
+      stEl.textContent = sm.label;
+      stEl.className = `status-badge ${sm.cls}`;
+
+      document.getElementById("fc-back-rows").innerHTML =
+        renderPosRow("N", "n", w.n) +
+        renderPosRow("V", "v", w.v) +
+        renderPosRow("Adj", "adj", w.adj) +
+        renderPosRow("Adv", "adv", w.adv);
+      document.getElementById("fc-tip").innerHTML = `💡 <strong>Mẹo nhớ:</strong> ${w.tip}`;
+    }
+
+    // ========================
+    // 7. TAB 2: PPT SLIDES (8 SLIDES)
+    // ========================
+    const QUICK_CHECKS = [
+      { s: "1. This is a very ___ village. (PEACE)", opts:["peace","peaceful","peacefully"], ans:"peaceful", exp:"Trước Danh từ 'village' & sau 'very' → Tính từ." },
+      { s: "2. She speaks ___ to her grandparents. (RESPECT)", opts:["respect","respectful","respectfully"], ans:"respectfully", exp:"Bổ nghĩa cho động từ thường 'speaks' → Trạng từ." },
+      { s: "3. There is a big ___ between them. (DIFFER)", opts:["differ","difference","different"], ans:"difference", exp:"Sau 'a + Adj (big)' → Danh từ." },
+      { s: "4. I felt ___ after the long trip. (RELAX)", opts:["relax","relaxed","relaxing"], ans:"relaxed", exp:"Sau 'felt' chỉ cảm xúc của người ('I') → Adj đuôi -ed." },
+      { s: "5. ___, people gather for Tet. (TRADITION)", opts:["Tradition","Traditional","Traditionally"], ans:"Traditionally", exp:"Đứng đầu câu trước dấu phẩy → Trạng từ." },
+      { s: "6. He is a stamp ___. (COLLECT)", opts:["collection","collector","collective"], ans:"collector", exp:"Chủ ngữ là người ('He') → Danh từ chỉ người (-or)." }
+    ];
+
+    const SUFFIX_DATA = [
+      { pos:"n", label:"Danh từ (N)", cls:"pos-n", sufs:"-tion / -sion, -ment, -ness, -ity, -ance / -ence, -ship, -er / -or / -ist / -ant", ex:"celebration, improvement, uniqueness, diversity, convenience, collector, participant" },
+      { pos:"adj", label:"Tính từ (Adj)", cls:"pos-adj", sufs:"-ful, -less, -al, -ive, -ous, -able / -ible, -ary, -ed / -ing, -ly (friendly)", ex:"peaceful, cultural, creative, mountainous, comfortable, customary, bored / boring" },
+      { pos:"v", label:"Động từ (V)", cls:"pos-v", sufs:"-ize / -ise, -ify, -ate, be- (tiền tố)", ex:"specialize, customize, diversify, cultivate, befriend" },
+      { pos:"adv", label:"Trạng từ (Adv)", cls:"pos-adv", sufs:"Adj + -ly", ex:"actively, peacefully, traditionally, respectfully, unexpectedly, habitually" }
+    ];
+
+    function getSlideHTML(idx) {
+      if (idx === 0) {
+        return `
+          <span class="slide-kicker">Slide 1 • Tư duy cốt lõi</span>
+          <h2 class="slide-title">Quy trình 3 bước "Bắt bệnh" Word Form không trượt câu nào</h2>
+          <div class="step-grid">
+            <div class="step-card">
+              <div class="step-num">1</div>
+              <h3 style="margin-bottom:8px;">Soi trước & sau chỗ trống</h3>
+              <p style="font-size:0.9rem;color:var(--muted);">Khoanh tròn từ ngay trước (mạo từ, giới từ, to be, V thường...) và từ ngay sau chỗ trống (Danh từ, dấu phẩy...).</p>
+            </div>
+            <div class="step-card">
+              <div class="step-num">2</div>
+              <h3 style="margin-bottom:8px;">Chốt từ loại (N / V / Adj / Adv)</h3>
+              <p style="font-size:0.9rem;color:var(--muted);">Áp dụng Bản đồ Công thức ở các slide tiếp theo để xác định chính xác cần điền loại từ nào.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-num">3</div>
+              <h3 style="margin-bottom:8px;">Soi bẫy nghĩa & hình thức</h3>
+              <p style="font-size:0.9rem;color:var(--muted);">Kiểm tra: Nghĩa <strong>khẳng định hay phủ định</strong> (un-/in-/im-)? Danh từ <strong>số ít hay số nhiều</strong>? Người hay vật? <strong>-ed hay -ing</strong>?</p>
+            </div>
+          </div>
+        `;
+      }
+      if (idx === 1) {
+        return `
+          <span class="slide-kicker" style="background:var(--n-bg);color:var(--n-color);">Slide 2 • Bản đồ Danh từ (Noun)</span>
+          <h2 class="slide-title">4 Vị trí vàng nhận diện Danh từ (N)</h2>
+          <div class="formula-list">
+            <div class="formula-box">
+              <div class="blocks"><span class="blk">a / an / the / my / this / many</span><span class="blk-plus">+</span><span class="blk blk-n">NOUN</span></div>
+              <div class="ex-text">VD: a big <strong>difference</strong> • your <strong>creativity</strong> (U1, U6)</div>
+            </div>
+            <div class="formula-box">
+              <div class="blocks"><span class="blk blk-adj">Tính từ (Adj)</span><span class="blk-plus">+</span><span class="blk blk-n">NOUN</span></div>
+              <div class="ex-text">VD: cultural <strong>diversity</strong> • local <strong>specialty</strong> (U2, U4)</div>
+            </div>
+            <div class="formula-box">
+              <div class="blocks"><span class="blk">Giới từ (of / in / with / for)</span><span class="blk-plus">+</span><span class="blk blk-n">NOUN</span></div>
+              <div class="ex-text">VD: with great <strong>admiration</strong> • form of <strong>greeting</strong> (U5, U6)</div>
+            </div>
+            <div class="formula-box">
+              <div class="blocks"><span class="blk blk-n">NOUN (Chủ ngữ)</span><span class="blk-plus">+</span><span class="blk blk-v">Động từ</span></div>
+              <div class="ex-text">VD: Rice <strong>cultivation</strong> is... • <strong>Communication</strong> helps... (U1, U2)</div>
+            </div>
+          </div>
+        `;
+      }
+      if (idx === 2) {
+        return `
+          <span class="slide-kicker" style="background:var(--adj-bg);color:var(--adj-color);">Slide 3 • Bản đồ Tính từ (Adjective)</span>
+          <h2 class="slide-title">3 Vị trí vàng nhận diện Tính từ (Adj)</h2>
+          <div class="formula-list">
+            <div class="formula-box">
+              <div class="blocks"><span class="blk blk-adj">ADJECTIVE</span><span class="blk-plus">+</span><span class="blk blk-n">Danh từ (N)</span></div>
+              <div class="ex-text">VD: a <strong>peaceful</strong> village • <strong>mountainous</strong> regions (U2, U4)</div>
+            </div>
+            <div class="formula-box">
+              <div class="blocks"><span class="blk">be / look / feel / seem / become</span><span class="blk-plus">+</span><span class="blk blk-adj">ADJECTIVE</span></div>
+              <div class="ex-text">VD: become <strong>addicted</strong> • felt <strong>disappointed</strong> (U1, U3)</div>
+            </div>
+            <div class="formula-box">
+              <div class="blocks"><span class="blk">very / so / quite / extremely</span><span class="blk-plus">+</span><span class="blk blk-adj">ADJECTIVE</span></div>
+              <div class="ex-text">VD: very <strong>stressful</strong> • quite <strong>inconvenient</strong> (U2, U3)</div>
+            </div>
+          </div>
+        `;
+      }
+      if (idx === 3) {
+        return `
+          <span class="slide-kicker" style="background:var(--v-bg);color:var(--v-color);">Slide 4 • Bản đồ Động từ (Verb)</span>
+          <h2 class="slide-title">3 Vị trí vàng nhận diện Động từ (V)</h2>
+          <div class="formula-list">
+            <div class="formula-box">
+              <div class="blocks"><span class="blk">Chủ ngữ (S)</span><span class="blk-plus">+</span><span class="blk blk-v">VERB (chia thì)</span></div>
+              <div class="ex-text">VD: Teenagers <strong>participate</strong> in clubs. (U3)</div>
+            </div>
+            <div class="formula-box">
+              <div class="blocks"><span class="blk">to / can / should / must / will</span><span class="blk-plus">+</span><span class="blk blk-v">V-nguyên mẫu</span></div>
+              <div class="ex-text">VD: to <strong>improve</strong> skills • should <strong>respect</strong> elders (U1, U5)</div>
+            </div>
+            <div class="formula-box">
+              <div class="blocks"><span class="blk">Giới từ / enjoy / like / love</span><span class="blk-plus">+</span><span class="blk blk-v">V-ing</span></div>
+              <div class="ex-text">VD: interested in <strong>weaving</strong> • enjoy <strong>decorating</strong> (U4, U5)</div>
+            </div>
+          </div>
+        `;
+      }
+      if (idx === 4) {
+        return `
+          <span class="slide-kicker" style="background:var(--adv-bg);color:var(--adv-color);">Slide 5 • Bản đồ Trạng từ (Adverb)</span>
+          <h2 class="slide-title">3 Vị trí vàng nhận diện Trạng từ (Adv)</h2>
+          <div class="formula-list">
+            <div class="formula-box">
+              <div class="blocks"><span class="blk blk-v">Động từ thường (V)</span><span class="blk-plus">+</span><span class="blk blk-adv">ADVERB</span></div>
+              <div class="ex-text">VD: played <strong>peacefully</strong> • speak <strong>respectfully</strong> (U2, U5)</div>
+            </div>
+            <div class="formula-box">
+              <div class="blocks"><span class="blk blk-adv">ADVERB</span><span class="blk-plus">+</span><span class="blk blk-adj">Tính từ (Adj)</span></div>
+              <div class="ex-text">VD: <strong>unbelievably</strong> exciting • <strong>commonly</strong> eaten (U5, U6)</div>
+            </div>
+            <div class="formula-box">
+              <div class="blocks"><span class="blk blk-adv">ADVERB</span><span class="blk-plus">,</span><span class="blk">Mệnh đề (S + V)</span></div>
+              <div class="ex-text">VD: <strong>Traditionally</strong>, ... • <strong>Unexpectedly</strong>, ... (U3, U4)</div>
+            </div>
+          </div>
+        `;
+      }
+      if (idx === 5) {
+        return `
+          <span class="slide-kicker" style="background:#ffe4e6;color:#be123c;">Slide 6 • Cảnh báo bẫy thi cử</span>
+          <h2 class="slide-title">3 Cái bẫy kinh điển học sinh lớp 8 hay mất điểm</h2>
+          <div class="trap-grid">
+            <div class="trap-card">
+              <h4>⚠️ Bẫy 1: Đuôi -ed vs -ing / -ful</h4>
+              <p><strong>-ed</strong>: Cảm xúc của <strong>NGƯỜI</strong> (<em>bored, relaxed, disappointed, stressed, addicted</em>).</p>
+              <p><strong>-ing / -ful</strong>: Tính chất của <strong>VẬT / VIỆC</strong> (<em>boring, relaxing, disappointing, stressful, addictive</em>).</p>
+            </div>
+            <div class="trap-card">
+              <h4>⚠️ Bẫy 2: Danh từ chỉ Người vs Vật</h4>
+              <p>Đọc kỹ chủ ngữ xem đang nói đến ai hay cái gì!</p>
+              <p>• <em>collector</em> (người) ≠ <em>collection</em> (bộ sưu tập)</p>
+              <p>• <em>competitor / participant / weaver</em> (người) ≠ <em>competition / participation / weaving</em></p>
+            </div>
+            <div class="trap-card">
+              <h4>⚠️ Bẫy 3: Tiền tố phủ định (un- / in- / im-)</h4>
+              <p>Luôn đọc hết câu để kiểm tra nghĩa trái ngược!</p>
+              <p>• <em>uncomfortable, unfriendly, unexpected, unbelievable</em></p>
+              <p>• <em>inconvenient, inexperienced</em> • <em>immature</em></p>
+              <p>Bonus: <strong>friendly</strong> là Tính từ, không phải Trạng từ!</p>
+            </div>
+          </div>
+        `;
+      }
+      if (idx === 6) {
+        const rows = SUFFIX_DATA.filter(r => suffixFilter === "all" || r.pos === suffixFilter);
+        return `
+          <span class="slide-kicker">Slide 7 • Tra cứu nhanh</span>
+          <h2 class="slide-title">Bảng Giải Mã Hậu Tố (Suffixes) trọng tâm HK1</h2>
+          <div class="pill-group" style="margin-bottom:14px;">
+            <button class="pill ${suffixFilter==='all'?'active':''}" onclick="setSuffixFilter('all')">Tất cả</button>
+            <button class="pill ${suffixFilter==='n'?'active':''}" onclick="setSuffixFilter('n')">Danh từ</button>
+            <button class="pill ${suffixFilter==='adj'?'active':''}" onclick="setSuffixFilter('adj')">Tính từ</button>
+            <button class="pill ${suffixFilter==='v'?'active':''}" onclick="setSuffixFilter('v')">Động từ</button>
+            <button class="pill ${suffixFilter==='adv'?'active':''}" onclick="setSuffixFilter('adv')">Trạng từ</button>
+          </div>
+          <table class="suffix-table">
+            <thead><tr><th style="width:140px;">Từ loại</th><th>Hậu tố thường gặp</th><th>Ví dụ thực tế Unit 1–6</th></tr></thead>
+            <tbody>
+              ${rows.map(r => `
+                <tr>
+                  <td><span class="pos-chip ${r.cls}">${r.label}</span></td>
+                  <td><strong>${r.sufs}</strong></td>
+                  <td style="color:var(--muted);">${r.ex}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        `;
+      }
+      // Slide 8: Interactive quick check
+      return `
+        <span class="slide-kicker" style="background:#d1fae5;color:#047857;">Slide 8 • Thực hành tức thì</span>
+        <h2 class="slide-title">Góc Soi Nhanh Công Thức (6 câu áp dụng ngay)</h2>
+        <div class="qc-grid">
+          ${QUICK_CHECKS.map((q, i) => `
+            <div class="qc-card" id="qc-${i}">
+              <div style="font-weight:700;font-size:0.9rem;">${q.s}</div>
+              <div class="qc-opts">
+                ${q.opts.map(o => `<button class="qc-opt" onclick="checkQuick(${i}, '${o}', this)">${o}</button>`).join("")}
+              </div>
+              <div class="qc-exp" id="qc-exp-${i}"></div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function setSuffixFilter(f) {
+      suffixFilter = f;
+      renderPPT();
+    }
+
+    function checkQuick(i, chosen, btn) {
+      const q = QUICK_CHECKS[i];
+      const box = document.getElementById(`qc-${i}`);
+      box.querySelectorAll(".qc-opt").forEach(b => b.classList.remove("ok", "no"));
+      const exp = document.getElementById(`qc-exp-${i}`);
+      if (chosen === q.ans) {
+        btn.classList.add("ok");
+        exp.innerHTML = `✅ Chính xác! ${q.exp}`;
+        playTone("ok");
+      } else {
+        btn.classList.add("no");
+        exp.innerHTML = `❌ Chưa đúng. Đáp án: <strong>${q.ans}</strong> — ${q.exp}`;
+        playTone("no");
+      }
+    }
+
+    function renderPPT() {
+      document.getElementById("ppt-stage").innerHTML = getSlideHTML(pptIndex);
+      document.getElementById("ppt-counter").textContent = `Trang ${pptIndex + 1} / 8`;
+      document.getElementById("ppt-progress-bar").style.width = `${((pptIndex + 1) / 8) * 100}%`;
+      document.getElementById("ppt-prev").disabled = pptIndex === 0;
+      document.getElementById("ppt-next").textContent = pptIndex === 7 ? "Xong! Qua Luyện tập →" : "Trang sau →";
+
+      document.getElementById("ppt-dots").innerHTML = Array.from({length: 8}, (_, i) =>
+        `<button class="slide-dot ${i===pptIndex?'active':''}" onclick="goSlide(${i})">${i+1}</button>`
+      ).join("");
+    }
+
+    function goSlide(i) {
+      pptIndex = Math.max(0, Math.min(7, i));
+      renderPPT();
+      playTone("flip");
+    }
+
+    // ========================
+    // 8. TAB 3: LUYỆN TẬP & HARD MODE
+    // ========================
+    function setPracticeUnit(uid) {
+      practiceUnit = uid;
+      renderUnitFilters();
+      startPractice();
+    }
+
+    function setPracticeMode(mode) {
+      practiceMode = mode;
+      document.getElementById("pmode-mc").classList.toggle("active", mode === "mc");
+      document.getElementById("pmode-type").classList.toggle("active", mode === "type");
+      document.getElementById("pmode-hard").classList.toggle("active-rose", mode === "hard");
+      document.getElementById("pmode-hard").classList.remove("active");
+      startPractice();
+    }
+
+    function clearHardTimer() {
+      if (hardTimerId) { clearInterval(hardTimerId); hardTimerId = null; }
+    }
+
+    function startPractice() {
+      clearHardTimer();
+      let pool = QUESTIONS.filter(q => {
+        if (practiceUnit === 0) return true;
+        if (practiceUnit === -1) return getStatus(q.id) === "weak" || getStatus(q.id) === "unseen";
+        return q.unit === practiceUnit;
+      });
+      if (!pool.length) pool = [...QUESTIONS];
+
+      if (practiceMode === "hard") {
+        // Prioritize traps & weak words
+        const traps = pool.filter(q => q.trap || getStatus(q.id) === "weak").sort(() => Math.random() - 0.5);
+        const others = pool.filter(q => !q.trap && getStatus(q.id) !== "weak").sort(() => Math.random() - 0.5);
+        pool = [...traps, ...others].slice(0, Math.min(15, pool.length));
+      } else {
+        pool = [...pool].sort(() => Math.random() - 0.5);
+      }
+
+      qList = pool;
+      qIdx = 0;
+      qScore = 0;
+      hardLives = 3;
+
+      const box = document.getElementById("practice-box");
+      box.classList.toggle("hard-theme", practiceMode === "hard");
+      document.getElementById("hard-hud").classList.toggle("hidden", practiceMode !== "hard");
+      document.getElementById("btn-hint").classList.toggle("hidden", practiceMode === "hard");
+
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      clearHardTimer();
+      if (qIdx >= qList.length || (practiceMode === "hard" && hardLives <= 0)) {
+        showPracticeSummary();
+        return;
+      }
+
+      qAnswered = false;
+      const q = qList[qIdx];
+      document.getElementById("q-progress").textContent = `Câu ${qIdx + 1} / ${qList.length} • Unit ${q.unit}${q.trap ? " • ⚠️ Câu bẫy" : ""}`;
+      document.getElementById("q-score").textContent = `Điểm: ${qScore}`;
+      document.getElementById("hard-lives").textContent = "❤️".repeat(hardLives) + "🖤".repeat(3 - hardLives);
+
+      const formatted = q.s.replace("___", `<span class="q-blank" id="q-blank-slot">_____</span>`);
+      document.getElementById("q-sentence").innerHTML = `${formatted} <span class="q-root-pill">${q.root.toUpperCase()}</span>`;
+
+      document.getElementById("fb-hint").classList.remove("show");
+      document.getElementById("fb-result").classList.remove("show");
+      document.getElementById("btn-next-q").classList.add("hidden");
+
+      const mcArea = document.getElementById("mc-area");
+      const typeArea = document.getElementById("typing-area");
+
+      if (practiceMode === "mc") {
+        mcArea.classList.remove("hidden");
+        typeArea.classList.add("hidden");
+        const shuffledOpts = [...q.opts].sort(() => Math.random() - 0.5);
+        mcArea.innerHTML = shuffledOpts.map(o =>
+          `<button class="mc-btn" onclick="submitAnswer('${o}', this)">${o}</button>`
+        ).join("");
+      } else {
+        mcArea.classList.add("hidden");
+        typeArea.classList.remove("hidden");
+        const inp = document.getElementById("typing-input");
+        inp.value = "";
+        inp.disabled = false;
+        setTimeout(() => inp.focus(), 50);
+      }
+
+      if (practiceMode === "hard") {
+        hardTimeLeft = 15;
+        document.getElementById("hard-timer").textContent = `⏱️ ${hardTimeLeft}s`;
+        hardTimerId = setInterval(() => {
+          hardTimeLeft--;
+          document.getElementById("hard-timer").textContent = `⏱️ ${hardTimeLeft}s`;
+          if (hardTimeLeft <= 0) {
+            clearHardTimer();
+            submitAnswer("__TIMEOUT__", null);
+          }
+        }, 1000);
+      }
+    }
+
+    function submitAnswer(val, btnEl) {
+      if (qAnswered) return;
+      qAnswered = true;
+      clearHardTimer();
+
+      const q = qList[qIdx];
+      const normalized = (val || "").trim().toLowerCase();
+      const isRight = normalized === q.ans.toLowerCase();
+
+      document.getElementById("q-blank-slot").textContent = q.ans;
+      const fb = document.getElementById("fb-result");
+
+      if (practiceMode === "mc") {
+        document.querySelectorAll(".mc-btn").forEach(b => {
+          b.disabled = true;
+          if (b.textContent.toLowerCase() === q.ans.toLowerCase()) b.classList.add("correct");
+          else if (b === btnEl && !isRight) b.classList.add("wrong");
+        });
+      } else {
+        document.getElementById("typing-input").disabled = true;
+      }
+
+      if (isRight) {
+        qScore++;
+        playTone("ok");
+        if (getStatus(q.id) !== "mastered") setStatus(q.id, "mastered");
+        fb.className = "feedback-box fb-ok show";
+        fb.innerHTML = `✅ <strong>Chính xác!</strong> ${q.exp}`;
+      } else {
+        playTone("no");
+        setStatus(q.id, "weak");
+        if (practiceMode === "hard") {
+          hardLives--;
+          document.getElementById("hard-lives").textContent = "❤️".repeat(Math.max(0, hardLives)) + "🖤".repeat(3 - Math.max(0, hardLives));
+        }
+        fb.className = "feedback-box fb-no show";
+        const reason = val === "__TIMEOUT__" ? "⏰ Hết 15 giây!" : `❌ Chưa đúng (bạn chọn: <em>${val || "trống"}</em>).`;
+        fb.innerHTML = `${reason} Đáp án đúng là <strong>${q.ans}</strong>. ${q.exp}<br><small>→ Đã tự động đưa họ từ <strong>${q.root}</strong> vào danh sách Cần ôn gấp.</small>`;
+      }
+
+      document.getElementById("q-score").textContent = `Điểm: ${qScore}`;
+      document.getElementById("btn-next-q").classList.remove("hidden");
+      document.getElementById("btn-next-q").textContent = (qIdx + 1 >= qList.length || (practiceMode === "hard" && hardLives <= 0)) ? "Xem kết quả →" : "Câu tiếp theo →";
+    }
+
+    function showPracticeSummary() {
+      const pct = Math.round((qScore / qList.length) * 100);
+      const isHardFail = practiceMode === "hard" && hardLives <= 0;
+      document.getElementById("mc-area").classList.add("hidden");
+      document.getElementById("typing-area").classList.add("hidden");
+      document.getElementById("btn-next-q").classList.add("hidden");
+      document.getElementById("fb-hint").classList.remove("show");
+
+      document.getElementById("q-sentence").innerHTML = isHardFail
+        ? `💥 <strong>Hết mạng Hard Mode!</strong> Bạn đạt <strong>${qScore}/${qList.length}</strong> câu đúng.`
+        : `🎉 <strong>Hoàn thành bài luyện tập!</strong> Bạn đạt <strong>${qScore}/${qList.length}</strong> (${pct}%).`;
+
+      const fb = document.getElementById("fb-result");
+      fb.className = "feedback-box fb-ok show";
+      fb.innerHTML = `Mọi câu trả lời đã được đồng bộ vào hệ thống <strong>Gợi ý Ôn tập Thông minh</strong> ở đầu trang.`;
+
+      if (pct >= 80 && !isHardFail) launchConfetti();
+    }
+
+    // ========================
+    // 9. TAB 4: MINI-GAME THỢ SĂN TỪ LOẠI
+    // ========================
+    function buildGamePool() {
+      const items = [];
+      WORD_FAMILIES.forEach(w => {
+        // Only include words whose POS is unambiguous within its own family
+        const map = {};
+        ["n","v","adj","adv"].forEach(pos => {
+          w[pos].forEach(word => {
+            if (!map[word]) map[word] = [];
+            map[word].push(pos);
+          });
+        });
+        Object.entries(map).forEach(([word, posArr]) => {
+          if (posArr.length === 1) {
+            items.push({ word, pos: posArr[0], unit: w.unit, root: w.root });
+          }
+        });
+      });
+      return items;
+    }
+
+    const GAME_POOL = buildGamePool();
+
+    function startGame() {
+      gPlaying = true;
+      gScore = 0;
+      gCombo = 0;
+      gTime = gameSpeed === "normal" ? 60 : 45;
+      document.getElementById("g-time").textContent = gTime;
+      document.getElementById("g-score").textContent = 0;
+      document.getElementById("g-combo").textContent = 0;
+      document.getElementById("g-best").textContent = gameBest;
+      document.getElementById("g-feedback").textContent = "";
+
+      document.getElementById("g-start-screen").classList.add("hidden");
+      document.getElementById("g-end-screen").classList.add("hidden");
+      document.getElementById("g-play-screen").classList.remove("hidden");
+
+      nextGameWord();
+      if (gTimerId) clearInterval(gTimerId);
+      gTimerId = setInterval(() => {
+        gTime--;
+        document.getElementById("g-time").textContent = Math.max(0, gTime);
+        if (gTime <= 0) endGame();
+      }, 1000);
+    }
+
+    function nextGameWord() {
+      gCurrent = GAME_POOL[Math.floor(Math.random() * GAME_POOL.length)];
+      document.getElementById("g-word").innerHTML = gameSpeed === "normal" ? highlightSuffix(gCurrent.word) : gCurrent.word;
+      document.getElementById("g-meaning").textContent = `Unit ${gCurrent.unit} • Gốc từ: ${gCurrent.root}`;
+    }
+
+    function answerGame(pos) {
+      if (!gPlaying || !gCurrent) return;
+      const fb = document.getElementById("g-feedback");
+      if (pos === gCurrent.pos) {
+        gCombo++;
+        const pts = 10 + Math.min(gCombo * 2, 20);
+        gScore += pts;
+        fb.style.color = "#059669";
+        fb.textContent = `✅ +${pts} điểm! (Combo x${gCombo})`;
+        playTone("ok");
+      } else {
+        gCombo = 0;
+        const posNames = { n:"Danh từ", v:"Động từ", adj:"Tính từ", adv:"Trạng từ" };
+        if (gameSpeed === "hard") {
+          gTime = Math.max(0, gTime - 2);
+          document.getElementById("g-time").textContent = gTime;
+        }
+        fb.style.color = "#e11d48";
+        fb.textContent = `❌ "${gCurrent.word}" là ${posNames[gCurrent.pos]}!${gameSpeed==='hard'?' (-2s)':''}`;
+        playTone("no");
+      }
+      document.getElementById("g-score").textContent = gScore;
+      document.getElementById("g-combo").textContent = gCombo;
+      nextGameWord();
+    }
+
+    function endGame() {
+      gPlaying = false;
+      clearInterval(gTimerId);
+      document.getElementById("g-play-screen").classList.add("hidden");
+      document.getElementById("g-end-screen").classList.remove("hidden");
+
+      let newRecord = false;
+      if (gScore > gameBest) {
+        gameBest = gScore;
+        localStorage.setItem(BEST_KEY, String(gameBest));
+        document.getElementById("g-best").textContent = gameBest;
+        newRecord = true;
+      }
+      document.getElementById("g-end-title").textContent = newRecord ? "🎉 Kỷ lục mới!" : "⏰ Hết giờ!";
+      document.getElementById("g-end-summary").innerHTML = `Bạn đạt <strong>${gScore} điểm</strong> (Kỷ lục: ${gameBest} điểm).`;
+      if (newRecord || gScore >= 120) launchConfetti();
+    }
+
+    // ========================
+    // 10. NAVIGATION & EVENTS
+    // ========================
+    function switchTab(tabId) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
+      document.querySelectorAll(".tab-section").forEach(s => s.classList.toggle("active", s.id === tabId));
+      if (tabId !== "tab-practice") clearHardTimer();
+      if (tabId !== "tab-game" && gPlaying) { gPlaying = false; clearInterval(gTimerId); }
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    // Sound & Reset
+    document.getElementById("sound-toggle").addEventListener("click", function() {
+      soundOn = !soundOn;
+      this.classList.toggle("active", soundOn);
+      this.textContent = soundOn ? "🔊 Âm thanh: Bật" : "🔇 Âm thanh: Tắt";
+    });
+
+    document.getElementById("reset-progress").addEventListener("click", () => {
+      if (confirm("Đặt lại toàn bộ trạng thái ôn tập 49 họ từ?")) {
+        mastery = {};
+        saveMastery();
+        renderCards();
+        refreshFlashcards();
+      }
+    });
+
+    // Smart Review quick buttons
+    document.getElementById("btn-smart-fc").addEventListener("click", () => {
+      switchTab("tab-cards");
+      selectedCardUnit = 0;
+      fcOnlyWeak = true;
+      document.getElementById("fc-only-weak").classList.add("active-rose");
+      setCardViewMode("flashcard");
+      renderUnitFilters();
+      refreshFlashcards();
+    });
+
+    document.getElementById("btn-smart-quiz").addEventListener("click", () => {
+      switchTab("tab-practice");
+      practiceUnit = -1;
+      renderUnitFilters();
+      startPractice();
+    });
+
+    // Tab 1 controls
+    function setCardViewMode(mode) {
+      cardViewMode = mode;
+      document.getElementById("mode-grid-btn").classList.toggle("active", mode === "grid");
+      document.getElementById("mode-fc-btn").classList.toggle("active", mode === "flashcard");
+      document.getElementById("cards-grid").classList.toggle("hidden", mode !== "grid");
+      document.getElementById("grid-toolbar").classList.toggle("hidden", mode !== "grid");
+      document.getElementById("flashcard-view").classList.toggle("hidden", mode !== "flashcard");
+    }
+
+    document.getElementById("mode-grid-btn").addEventListener("click", () => setCardViewMode("grid"));
+    document.getElementById("mode-fc-btn").addEventListener("click", () => { setCardViewMode("flashcard"); refreshFlashcards(); });
+
+    document.getElementById("recall-toggle").addEventListener("click", function() {
+      recallMode = !recallMode;
+      this.classList.toggle("active", recallMode);
+      this.textContent = recallMode ? "👁️ Đang ẩn (Chạm để hiện)" : "👁️ Ẩn tự kiểm tra";
+      renderCards();
+    });
+
+    document.getElementById("search-box").addEventListener("input", renderCards);
+    document.getElementById("status-filter").addEventListener("change", renderCards);
+
+    // Flashcard controls
+    document.getElementById("fc-scene").addEventListener("click", () => {
+      document.getElementById("fc-card").classList.toggle("flipped");
+      playTone("flip");
+    });
+
+    document.getElementById("fc-speak-root").addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (fcList[fcIndex]) speakWord(fcList[fcIndex].root);
+    });
+
+    document.querySelectorAll(".rate-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const w = fcList[fcIndex];
+        if (!w) return;
+        const r = btn.dataset.rate;
+        setStatus(w.id, r);
+        playTone(r === "mastered" ? "ok" : "flip");
+        renderCards();
+        fcIndex = (fcIndex + 1) % fcList.length;
+        renderFlashcard();
+      });
+    });
+
+    document.getElementById("fc-prev").addEventListener("click", () => {
+      fcIndex = (fcIndex - 1 + fcList.length) % fcList.length;
+      renderFlashcard();
+    });
+    document.getElementById("fc-next").addEventListener("click", () => {
+      fcIndex = (fcIndex + 1) % fcList.length;
+      renderFlashcard();
+    });
+    document.getElementById("fc-shuffle").addEventListener("click", () => {
+      fcList.sort(() => Math.random() - 0.5);
+      fcIndex = 0;
+      renderFlashcard();
+      playTone("flip");
+    });
+    document.getElementById("fc-only-weak").addEventListener("click", function() {
+      fcOnlyWeak = !fcOnlyWeak;
+      this.classList.toggle("active-rose", fcOnlyWeak);
+      refreshFlashcards();
+    });
+
+    // Tab 2 PPT controls
+    document.getElementById("ppt-prev").addEventListener("click", () => goSlide(pptIndex - 1));
+    document.getElementById("ppt-next").addEventListener("click", () => {
+      if (pptIndex === 7) switchTab("tab-practice");
+      else goSlide(pptIndex + 1);
+    });
+    document.getElementById("ppt-fullscreen").addEventListener("click", () => {
+      const el = document.getElementById("ppt-shell");
+      if (!document.fullscreenElement) el.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    });
+
+    // Tab 3 Practice controls
+    document.getElementById("pmode-mc").addEventListener("click", () => setPracticeMode("mc"));
+    document.getElementById("pmode-type").addEventListener("click", () => setPracticeMode("type"));
+    document.getElementById("pmode-hard").addEventListener("click", () => setPracticeMode("hard"));
+    document.getElementById("typing-submit").addEventListener("click", () => {
+      submitAnswer(document.getElementById("typing-input").value, null);
+    });
+    document.getElementById("typing-input").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        if (!qAnswered) submitAnswer(e.target.value, null);
+        else { qIdx++; renderQuestion(); }
+      }
+    });
+    document.getElementById("btn-hint").addEventListener("click", () => {
+      const q = qList[qIdx];
+      if (!q) return;
+      const box = document.getElementById("fb-hint");
+      box.innerHTML = `💡 <strong>Gợi ý công thức:</strong> ${q.hint}`;
+      box.classList.add("show");
+    });
+    document.getElementById("btn-next-q").addEventListener("click", () => {
+      qIdx++;
+      renderQuestion();
+    });
+    document.getElementById("btn-restart-quiz").addEventListener("click", startPractice);
+
+    // Tab 4 Game controls
+    document.getElementById("g-speed-normal").addEventListener("click", function() {
+      gameSpeed = "normal";
+      this.classList.add("active");
+      document.getElementById("g-speed-hard").classList.remove("active-rose");
+      if (!gPlaying) document.getElementById("g-time").textContent = 60;
+    });
+    document.getElementById("g-speed-hard").addEventListener("click", function() {
+      gameSpeed = "hard";
+      this.classList.add("active-rose");
+      document.getElementById("g-speed-normal").classList.remove("active");
+      if (!gPlaying) document.getElementById("g-time").textContent = 45;
+    });
+    document.getElementById("g-start-btn").addEventListener("click", startGame);
+    document.getElementById("g-replay-btn").addEventListener("click", startGame);
+    document.querySelectorAll(".g-btn").forEach(btn => {
+      btn.addEventListener("click", () => answerGame(btn.dataset.pos));
+    });
+
+    // Global Keyboard Shortcuts
+    document.addEventListener("keydown", (e) => {
+      if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+      const cardsActive = document.getElementById("tab-cards").classList.contains("active");
+      const pptActive = document.getElementById("tab-ppt").classList.contains("active");
+      const gameActive = document.getElementById("tab-game").classList.contains("active");
+
+      if (cardsActive && cardViewMode === "flashcard") {
+        if (e.code === "Space") { e.preventDefault(); document.getElementById("fc-card").classList.toggle("flipped"); playTone("flip"); }
+        if (e.key === "ArrowRight") { fcIndex = (fcIndex + 1) % fcList.length; renderFlashcard(); }
+        if (e.key === "ArrowLeft") { fcIndex = (fcIndex - 1 + fcList.length) % fcList.length; renderFlashcard(); }
+      } else if (pptActive) {
+        if (e.key === "ArrowRight" && pptIndex < 7) goSlide(pptIndex + 1);
+        if (e.key === "ArrowLeft" && pptIndex > 0) goSlide(pptIndex - 1);
+      } else if (gameActive && gPlaying) {
+        const map = { "1":"n", "2":"v", "3":"adj", "4":"adv" };
+        if (map[e.key]) answerGame(map[e.key]);
+      }
+    });
+
+    // ========================
+    // 11. INIT
+    // ========================
+    document.getElementById("g-best").textContent = gameBest;
+    renderUnitFilters();
+    renderSmartPanel();
+    renderCards();
+    refreshFlashcards();
+    renderPPT();
+    startPractice();
+  </script>
+</body>
+</html>
